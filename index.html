@@ -102,12 +102,14 @@
   </script>
 
   <!-- Preload do poster exato da Hero (.jpeg) para LCP imediato no PageSpeed -->
-  <link rel="preload" as="image" href="assets/hero-poster.jpeg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero-poster-mobile.webp" type="image/webp" media="(max-width: 859px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero-poster.jpeg" media="(min-width: 860px)" fetchpriority="high" />
 
   <!-- Google Fonts otimizadas -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" /></noscript>
 
   <style>
     :root {
@@ -332,9 +334,24 @@
       height: 100%;
       object-fit: cover;
       object-position: 34% 8%;
-      background: #231914;
+      background: transparent;
       transform: translateZ(0);
       backface-visibility: hidden;
+    }
+
+    .hero-poster-wrap {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+
+    .hero-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 34% 8%;
     }
 
     .hero-overlay {
@@ -388,8 +405,11 @@
 
     /* CELULAR: enquadramento mais próximo, sem card no olhar lateral e sem vai-e-vem */
     @media (max-width: 859px) {
-      .hero-video {
+      .hero-video,
+      .hero-poster {
         object-position: 50% 30%;
+      }
+      .hero-video {
         transform: translateZ(0);
       }
 
@@ -513,7 +533,10 @@
 
     .hero-progress-bar {
       height: 100%;
-      width: 0%;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
       background: linear-gradient(90deg, var(--rosa), var(--amarelo), var(--menta));
     }
 
@@ -1776,13 +1799,16 @@
     <!-- 1. HERO COM VÍDEO SCROLLYTELLING -->
     <section class="hero-scrolly" id="inicio" aria-label="Apresentação Valéria Lampes">
       <div class="hero-sticky">
+        <picture class="hero-poster-wrap" aria-hidden="true">
+          <source media="(max-width: 859px)" srcset="assets/hero-poster-mobile.webp" type="image/webp" />
+          <img class="hero-poster" src="assets/hero-poster.jpeg" alt="" width="1280" height="720" fetchpriority="high" decoding="async" />
+        </picture>
         <video
           id="heroVideo"
           class="hero-video"
           muted
           playsinline
           preload="auto"
-          poster="assets/hero-poster.jpeg"
           aria-hidden="true">
           <source src="assets/hero-valeria-mobile.mp4" type="video/mp4" media="(max-width: 859px)" />
           <source src="assets/hero-valeria.mp4" type="video/mp4" />
@@ -2208,11 +2234,11 @@
               </div>
 
               <div class="nb-preload-imgs" aria-hidden="true">
-                <img class="auto-ext-img nb-src-img" src="assets/apostila1.jpg" data-base="assets/apostila1" alt="Apostila Motricidade Fina — Página 1 (Capa)" decoding="async" />
-                <img class="auto-ext-img nb-src-img" src="assets/apostila2.jpg" data-base="assets/apostila2" alt="Apostila Motricidade Fina — Página 2 (Apresentação)" decoding="async" />
-                <img class="auto-ext-img nb-src-img" src="assets/apostila3.jpg" data-base="assets/apostila3" alt="Apostila Motricidade Fina — Página 3 (Siga o caminho das cores)" decoding="async" />
-                <img class="auto-ext-img nb-src-img" src="assets/apostila4.jpg" data-base="assets/apostila4" alt="Apostila Motricidade Fina — Página 4 (Leve os pássaros para seus ninhos)" decoding="async" />
-                <img class="auto-ext-img nb-src-img" src="assets/apostila5.jpg" data-base="assets/apostila5" alt="Apostila Motricidade Fina — Página 5 (Traçados marinhos)" decoding="async" />
+                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila1.jpg" data-base="assets/apostila1" alt="Apostila Motricidade Fina — Página 1 (Capa)" decoding="async" />
+                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila2.jpg" data-base="assets/apostila2" alt="Apostila Motricidade Fina — Página 2 (Apresentação)" decoding="async" />
+                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila3.jpg" data-base="assets/apostila3" alt="Apostila Motricidade Fina — Página 3 (Siga o caminho das cores)" decoding="async" />
+                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila4.jpg" data-base="assets/apostila4" alt="Apostila Motricidade Fina — Página 4 (Leve os pássaros para seus ninhos)" decoding="async" />
+                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila5.jpg" data-base="assets/apostila5" alt="Apostila Motricidade Fina — Página 5 (Traçados marinhos)" decoding="async" />
               </div>
             </div>
 
@@ -2576,7 +2602,7 @@
 
       function applyFrame() {
         rafPending = false;
-        progressBar.style.width = (targetProgress * 100).toFixed(1) + '%';
+        progressBar.style.transform = 'scaleX(' + targetProgress.toFixed(4) + ')';
         updateBeats(targetProgress);
 
         if (!prefersReduced && duration > 0 && video.readyState >= 2) {
@@ -2584,22 +2610,30 @@
         }
       }
 
+      // Medidas em cache: evita forçar layout a cada evento de scroll
+      const cache = { headerH: 64, heroTop: 0, heroH: 0, vh: window.innerHeight };
+      function measure() {
+        cache.headerH = topbar.offsetHeight || 64;
+        cache.heroH = heroSection.offsetHeight;
+        cache.vh = window.innerHeight;
+        cache.heroTop = heroSection.getBoundingClientRect().top + window.scrollY;
+      }
+
       function onScroll() {
         topbar.classList.toggle('scrolled', window.scrollY > 16);
 
-        const rect = heroSection.getBoundingClientRect();
+        const top = cache.heroTop - window.scrollY;
+        const bottom = top + cache.heroH;
         if (whatsFloat) {
-          const stillInHero = rect.bottom > window.innerHeight * 0.65;
-          whatsFloat.classList.toggle('is-hero-hidden', stillInHero);
+          whatsFloat.classList.toggle('is-hero-hidden', bottom > window.innerHeight * 0.65);
         }
 
         if (prefersReduced) return;
 
-        const headerH = topbar.offsetHeight || 64;
-        const scrollable = heroSection.offsetHeight - (window.innerHeight - headerH);
+        const scrollable = cache.heroH - (cache.vh - cache.headerH);
         if (scrollable <= 0) return;
 
-        targetProgress = Math.max(0, Math.min(1, (headerH - rect.top) / scrollable));
+        targetProgress = Math.max(0, Math.min(1, (cache.headerH - top) / scrollable));
         if (!rafPending) {
           rafPending = true;
           requestAnimationFrame(applyFrame);
@@ -2607,7 +2641,9 @@
       }
 
       window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
+      window.addEventListener('resize', () => { measure(); onScroll(); }, { passive: true });
+      window.addEventListener('load', () => { measure(); onScroll(); });
+      measure();
       onScroll();
     })();
 
