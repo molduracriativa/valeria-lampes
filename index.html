@@ -2237,11 +2237,11 @@
               </div>
 
               <div class="nb-preload-imgs" aria-hidden="true">
-                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila1.jpg" data-base="assets/apostila1" alt="Apostila Motricidade Fina — Página 1 (Capa)" decoding="async" />
-                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila2.jpg" data-base="assets/apostila2" alt="Apostila Motricidade Fina — Página 2 (Apresentação)" decoding="async" />
-                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila3.jpg" data-base="assets/apostila3" alt="Apostila Motricidade Fina — Página 3 (Siga o caminho das cores)" decoding="async" />
-                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila4.jpg" data-base="assets/apostila4" alt="Apostila Motricidade Fina — Página 4 (Leve os pássaros para seus ninhos)" decoding="async" />
-                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila5.jpg" data-base="assets/apostila5" alt="Apostila Motricidade Fina — Página 5 (Traçados marinhos)" decoding="async" />
+                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila1.webp" data-base="assets/apostila1" alt="Apostila Motricidade Fina — Página 1 (Capa)" decoding="async" />
+                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila2.webp" data-base="assets/apostila2" alt="Apostila Motricidade Fina — Página 2 (Apresentação)" decoding="async" />
+                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila3.webp" data-base="assets/apostila3" alt="Apostila Motricidade Fina — Página 3 (Siga o caminho das cores)" decoding="async" />
+                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila4.webp" data-base="assets/apostila4" alt="Apostila Motricidade Fina — Página 4 (Leve os pássaros para seus ninhos)" decoding="async" />
+                <img loading="lazy" class="auto-ext-img nb-src-img" src="assets/apostila5.webp" data-base="assets/apostila5" alt="Apostila Motricidade Fina — Página 5 (Traçados marinhos)" decoding="async" />
               </div>
             </div>
 
@@ -2481,7 +2481,7 @@
     })();
 
     /* ===== 1. HERO SCROLLYTELLING — SINCRONIZADO POR TEMPO DO VÍDEO (MOBILE + DESKTOP) ===== */
-    (function () {
+    requestAnimationFrame(function () {
       const topbar = document.getElementById('topbar');
       const heroSection = document.getElementById('inicio');
       const video = document.getElementById('heroVideo');
@@ -2661,7 +2661,7 @@
       window.addEventListener('resize', () => { measure(); onScroll(); }, { passive: true });
       window.addEventListener('load', () => { measure(); onScroll(); });
       requestAnimationFrame(() => { measure(); onScroll(); });
-    })();
+    });
 
     /* ===== 2. FLICK CARDS INTERATIVO (SESSÃO 2 — BLINDADO) ===== */
     (function () {
