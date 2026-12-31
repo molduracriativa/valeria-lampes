@@ -1207,10 +1207,13 @@
 
     .steps-progress-fill {
       height: 100%;
-      width: 33.3%;
+      width: 100%;
+      transform: scaleX(0.333);
+      transform-origin: left center;
+      will-change: transform;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--roxo) 0%, var(--lilas) 60%, var(--menta) 100%);
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .steps-progress-label {
@@ -2400,6 +2403,20 @@
   </a>
 
   <script>
+    /* ===== 0.0 CACHE DE MEDIDAS DO CANVAS (EVITA REFLOW A CADA TOQUE) ===== */
+    const __rectCache = new Map();
+    function cachedRect(el) {
+      let r = __rectCache.get(el);
+      if (!r) {
+        r = el.getBoundingClientRect();
+        __rectCache.set(el, r);
+      }
+      return r;
+    }
+    function clearRectCache() { __rectCache.clear(); }
+    window.addEventListener('scroll', clearRectCache, { passive: true });
+    window.addEventListener('resize', clearRectCache, { passive: true });
+
     /* ===== 0. FALLBACK DE EXTENSÃO (SÓ DISPARA SE O ARQUIVO INICIAL FALHAR) ===== */
     (function () {
       const imgs = document.querySelectorAll('.auto-ext-img');
@@ -2643,8 +2660,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', () => { measure(); onScroll(); }, { passive: true });
       window.addEventListener('load', () => { measure(); onScroll(); });
-      measure();
-      onScroll();
+      requestAnimationFrame(() => { measure(); onScroll(); });
     })();
 
     /* ===== 2. FLICK CARDS INTERATIVO (SESSÃO 2 — BLINDADO) ===== */
@@ -2860,12 +2876,15 @@
 
       if (!scrolly || cards.length < 3) return;
 
+      let lastCount = 0;
       function applyCount(visibleCount) {
+        if (visibleCount === lastCount) return;
+        lastCount = visibleCount;
         cards.forEach((card, idx) => {
           card.classList.toggle('is-shown', idx < visibleCount);
         });
         const pct = Math.round((visibleCount / cards.length) * 100);
-        if (fill) fill.style.width = pct + '%';
+        if (fill) fill.style.transform = 'scaleX(' + (pct / 100).toFixed(3) + ')';
         if (label) label.textContent = 'Etapa ' + visibleCount + ' de ' + cards.length;
       }
 
@@ -2897,8 +2916,17 @@
         applyCount(visibleCount);
       }
 
-      window.addEventListener('scroll', updateStepsOnScroll, { passive: true });
-      window.addEventListener('resize', updateStepsOnScroll, { passive: true });
+      let stepsRaf = false;
+      function scheduleSteps() {
+        if (stepsRaf) return;
+        stepsRaf = true;
+        requestAnimationFrame(() => {
+          stepsRaf = false;
+          updateStepsOnScroll();
+        });
+      }
+      window.addEventListener('scroll', scheduleSteps, { passive: true });
+      window.addEventListener('resize', scheduleSteps, { passive: true });
       updateStepsOnScroll();
     })();
 
@@ -2931,7 +2959,7 @@
       }
 
       function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
+        const rect = cachedRect(canvas);
         if (!rect.width || !rect.height) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = rect.width;
@@ -3373,7 +3401,7 @@
       let startedInCorner = false;
 
       function getLocalPos(e) {
-        const rect = canvas.getBoundingClientRect();
+        const rect = cachedRect(canvas);
         return { x: e.clientX - rect.left, y: e.clientY - rect.top };
       }
 
@@ -3486,8 +3514,7 @@
 
       window.addEventListener('resize', resizeCanvas, { passive: true });
       updateStatus();
-      resizeCanvas();
-      ensureLoop();
+      requestAnimationFrame(() => { resizeCanvas(); ensureLoop(); });
     })();
   </script>
 </body>
