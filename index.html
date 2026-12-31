@@ -30,6 +30,77 @@
   <meta name="twitter:description" content="Desenvolvimento infantil com acolhimento e propósito. Atendimento clínico, escolar (AEE) e domiciliar em Cabo Frio (RJ)." />
   <meta name="twitter:image" content="https://res.cloudinary.com/dtshawz5x/image/upload/f_jpg,q_80,w_1200/v1798741202/minha-arte_phnab6.png" />
 
+  <!-- Ponto 8: Dados Estruturados (JSON-LD — LocalBusiness + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalBusiness",
+        "@id": "https://molduracriativa.github.io/#business",
+        "name": "Valéria Lampes — Psicopedagoga",
+        "description": "Psicopedagoga em Cabo Frio (RJ) e mãe atípica. Desenvolvimento infantil com acolhimento e propósito na clínica, na escola (AEE) e em domicílio.",
+        "image": "https://res.cloudinary.com/dtshawz5x/image/upload/f_jpg,q_80,w_1200/v1798741202/minha-arte_phnab6.png",
+        "telephone": "+55-22-99613-9293",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Cabo Frio",
+          "addressRegion": "RJ",
+          "addressCountry": "BR"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "18:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/psicopedagoga_valeria_lampes/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Onde a Valéria atende?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Os atendimentos acontecem em Cabo Frio (RJ), na clínica, em escolas (AEE) e em formato domiciliar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Qual é o horário de atendimento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "De segunda a sexta-feira, das 09h às 18h (sábados e domingos fechada)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais idades são atendidas e há opção online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Valéria acompanha crianças, adolescentes e orienta famílias. Para confirmar a faixa etária exata e a disponibilidade de atendimento ou orientação online, envie uma mensagem no WhatsApp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como faço para agendar a avaliação psicopedagógica?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clique em qualquer botão de WhatsApp desta página para falar diretamente com a Valéria pelo número (22) 99613-9293."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <!-- Preload do poster exato da Hero (.jpeg) para LCP imediato no PageSpeed -->
   <link rel="preload" as="image" href="assets/hero-poster.jpeg" fetchpriority="high" />
 
@@ -238,7 +309,7 @@
     .hero-scrolly {
       position: relative;
       margin-top: var(--header-h);
-      height: 270vh;
+      height: 250vh;
       background: #231914;
     }
 
@@ -262,7 +333,8 @@
       object-fit: cover;
       object-position: 34% 8%;
       background: #231914;
-      will-change: transform;
+      transform: translateZ(0);
+      backface-visibility: hidden;
     }
 
     .hero-overlay {
@@ -301,9 +373,9 @@
       bottom: 0;
       max-width: 420px;
       margin-inline: auto;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.88);
       border-radius: var(--radius-lg);
       padding: 1.05rem 1.15rem;
@@ -311,15 +383,19 @@
       opacity: 0;
       pointer-events: none;
       transform-origin: center center;
-      will-change: transform, opacity;
-      transition: opacity 0.34s ease,
-                  transform 0.56s var(--ease-bloom);
+      transition: opacity 0.28s ease, transform 0.42s var(--ease-bloom);
     }
 
-    /* CELULAR: sem card no momento do olhar para o lado (shelf); cards nascem suaves sem vai-e-vem */
+    /* CELULAR: enquadramento mais próximo, sem card no olhar lateral e sem vai-e-vem */
     @media (max-width: 859px) {
       .hero-video {
-        object-position: 42% 14%;
+        object-position: 48% 12%;
+        transform: scale(1.06) translateZ(0);
+        transform-origin: 42% 24%;
+      }
+
+      .hero-stage {
+        padding: 0.75rem 0.9rem calc(1.05rem + env(safe-area-inset-bottom));
       }
 
       .hero-beat[data-pos="shelf"] {
@@ -327,29 +403,29 @@
       }
 
       .hero-beat[data-pos="front"] {
-        transform: translate3d(0, 22px, 0) scale(0.96);
+        transform: translate3d(0, 16px, 0) scale(0.97);
       }
 
       .hero-beat[data-pos="down"] {
-        transform: translate3d(0, 28px, 0) scale(0.95);
+        transform: translate3d(0, 20px, 0) scale(0.97);
       }
 
       .hero-beat[data-pos="front-final"] {
-        transform: translate3d(0, 22px, 0) scale(0.96);
+        transform: translate3d(0, 16px, 0) scale(0.97);
       }
 
       .hero-beat.is-leaving {
         opacity: 0;
-        transform: translate3d(0, -16px, 0) scale(0.97);
+        transform: translate3d(0, -10px, 0) scale(0.98);
         pointer-events: none;
-        transition: opacity 0.24s ease, transform 0.32s var(--ease-squish);
+        transition: opacity 0.18s ease, transform 0.22s var(--ease-squish);
       }
 
       .hero-beat.is-active {
         opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
         pointer-events: auto;
-        transition-delay: 0.06s;
+        transition-delay: 0.04s;
       }
     }
 
@@ -474,7 +550,6 @@
         margin-bottom: 1rem;
       }
 
-      /* 1. Frente -> lateral direita centralizada */
       .hero-beat[data-pos="front"] {
         left: auto;
         right: 0;
@@ -488,7 +563,6 @@
         pointer-events: auto;
       }
 
-      /* 2. Olha para a estante -> parte superior direita na linha do olhar dela */
       .hero-beat[data-pos="shelf"] {
         left: auto;
         right: 2%;
@@ -502,7 +576,6 @@
         pointer-events: auto;
       }
 
-      /* 3. Olha para BAIXO -> posicionado exatamente na direção do olhar dela (colo/braços) */
       .hero-beat[data-pos="down"] {
         left: 36%;
         right: auto;
@@ -517,7 +590,6 @@
         pointer-events: auto;
       }
 
-      /* 4. Volta para FRENTE (câmera) -> CTA final à direita */
       .hero-beat[data-pos="front-final"] {
         left: auto;
         right: 0;
@@ -1702,7 +1774,7 @@
   </header>
 
   <main>
-    <!-- 1. HERO COM VÍDEO SCROLLYTELLING (FRENTE -> ESTANTE -> BAIXO -> FRENTE) -->
+    <!-- 1. HERO COM VÍDEO SCROLLYTELLING -->
     <section class="hero-scrolly" id="inicio" aria-label="Apresentação Valéria Lampes">
       <div class="hero-sticky">
         <video
@@ -1721,7 +1793,7 @@
         <div class="hero-stage">
           <div class="hero-beats-wrap">
             <!-- Momento 0 (0%–14%): Olha para FRENTE (câmera) -->
-            <div class="hero-beat is-active" data-beat="0" data-pos="front">
+            <div class="hero-beat is-active" data-beat="0" data-pos="front" data-at="0" data-t="0">
               <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Psicopedagogia • Cabo Frio (RJ)</span>
               <h1>Desenvolvimento infantil com acolhimento e propósito</h1>
               <p>Para famílias que querem entender como ajudar a criança a aprender, se comunicar e se desenvolver no ritmo dela.</p>
@@ -1737,21 +1809,21 @@
             </div>
 
             <!-- Momento 1 (14%–38%): Olha para a ESTANTE (direita) — sem card no mobile -->
-            <div class="hero-beat" data-beat="1" data-pos="shelf">
+            <div class="hero-beat" data-beat="1" data-pos="shelf" data-at="0.14" data-t="1.4">
               <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Olhar atento</span>
               <h2>Cada criança aprende no seu ritmo</h2>
               <p>Estimulação cognitiva com jogos para linguagem, comunicação não verbal, atenção, memória e alfabetização.</p>
             </div>
 
             <!-- Momento 2 (38%–62%): Olha para BAIXO -->
-            <div class="hero-beat" data-beat="2" data-pos="down">
+            <div class="hero-beat" data-beat="2" data-pos="down" data-at="0.38" data-t="3.8">
               <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Atuação integrada</span>
               <h2>Clínica, escola (AEE) e domicílio</h2>
               <p>Vivência de mãe atípica e prática psicopedagógica para acompanhar crianças, adolescentes e famílias.</p>
             </div>
 
             <!-- Momento 3 (62%–100%): Volta para FRENTE (câmera) -->
-            <div class="hero-beat" data-beat="3" data-pos="front-final">
+            <div class="hero-beat" data-beat="3" data-pos="front-final" data-at="0.62" data-t="6.2">
               <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Primeiro passo</span>
               <h2>Vamos conversar sobre o seu filho?</h2>
               <p>Atendimento de segunda a sexta, das 09h às 18h, em Cabo Frio (RJ).</p>
@@ -1781,7 +1853,6 @@
 
         <div data-reveal="scale" style="--reveal-delay: 100ms;">
           <div class="flick-stage" id="flickStage" aria-roledescription="carrossel" aria-label="Para quem é o atendimento psicopedagógico">
-            <!-- Card 1: Comunicação e linguagem -->
             <article class="flick-card" data-accent="rosa">
               <div class="flick-top">
                 <span class="flick-badge">Apoio na fala</span>
@@ -1800,7 +1871,6 @@
               </div>
             </article>
 
-            <!-- Card 2: Atenção e memória -->
             <article class="flick-card" data-accent="amarelo">
               <div class="flick-top">
                 <span class="flick-badge">Foco e Raciocínio</span>
@@ -1819,7 +1889,6 @@
               </div>
             </article>
 
-            <!-- Card 3: Leitura, escrita e alfabetização -->
             <article class="flick-card" data-accent="menta">
               <div class="flick-top">
                 <span class="flick-badge">Aprendizado</span>
@@ -1838,7 +1907,6 @@
               </div>
             </article>
 
-            <!-- Card 4: Inclusão e apoio à família -->
             <article class="flick-card" data-accent="azul">
               <div class="flick-top">
                 <span class="flick-badge">Família e Escola</span>
@@ -1877,7 +1945,6 @@
         </div>
 
         <div class="swipe-list" id="swipeList">
-          <!-- Item 1 -->
           <article class="swipe-item c-rosa" style="transition-delay: 0ms;">
             <div class="swipe-underlay" aria-hidden="true">
               <span>Solte para ver detalhes</span>
@@ -1906,7 +1973,6 @@
             </div>
           </article>
 
-          <!-- Item 2 -->
           <article class="swipe-item c-amarelo" style="transition-delay: 140ms;">
             <div class="swipe-underlay" aria-hidden="true">
               <span>Solte para ver detalhes</span>
@@ -1935,7 +2001,6 @@
             </div>
           </article>
 
-          <!-- Item 3 -->
           <article class="swipe-item c-menta" style="transition-delay: 280ms;">
             <div class="swipe-underlay" aria-hidden="true">
               <span>Solte para ver detalhes</span>
@@ -1964,7 +2029,6 @@
             </div>
           </article>
 
-          <!-- Item 4 -->
           <article class="swipe-item c-azul" style="transition-delay: 420ms;">
             <div class="swipe-underlay" aria-hidden="true">
               <span>Solte para ver detalhes</span>
@@ -2143,7 +2207,6 @@
                 <canvas class="nb-canvas" id="nbCanvas" aria-label="Folheie as 5 páginas da apostila arrastando o canto inferior direito"></canvas>
               </div>
 
-              <!-- Imagens-fonte (5 páginas .jpg diretas + fallback de extensão) -->
               <div class="nb-preload-imgs" aria-hidden="true">
                 <img class="auto-ext-img nb-src-img" src="assets/apostila1.jpg" data-base="assets/apostila1" alt="Apostila Motricidade Fina — Página 1 (Capa)" decoding="async" />
                 <img class="auto-ext-img nb-src-img" src="assets/apostila2.jpg" data-base="assets/apostila2" alt="Apostila Motricidade Fina — Página 2 (Apresentação)" decoding="async" />
@@ -2374,7 +2437,7 @@
       reveals.forEach((el) => io.observe(el));
     })();
 
-    /* ===== 1. HERO SCROLLYTELLING (SINCRONIZADO: FRENTE -> ESTANTE -> BAIXO -> FRENTE) ===== */
+    /* ===== 1. HERO SCROLLYTELLING — SINCRONIZADO POR TEMPO DO VÍDEO (MOBILE + DESKTOP) ===== */
     (function () {
       const topbar = document.getElementById('topbar');
       const heroSection = document.getElementById('inicio');
@@ -2383,12 +2446,64 @@
       const whatsFloat = document.getElementById('whatsFloat');
       const beats = Array.from(document.querySelectorAll('.hero-beat'));
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth < 860;
 
       let targetProgress = 0;
-      let currentProgress = 0;
       let duration = 0;
       let iosUnlocked = false;
       let prevActiveIdx = 0;
+      let isSeeking = false;
+      let queuedTime = null;
+      let rafPending = false;
+
+      // data-at = posição do scroll (0 a 1) | data-t = segundo do vídeo em que o momento começa
+      const beatPoints = beats.map((el, idx) => {
+        const at = parseFloat(el.dataset.at);
+        const t = parseFloat(el.dataset.t);
+        return {
+          idx,
+          at: isNaN(at) ? 0 : at,
+          t: isNaN(t) ? null : t
+        };
+      });
+
+      // Pontos de controle: posição do scroll -> segundo do vídeo
+      function timelinePoints() {
+        const pts = [{ at: 0, t: 0 }];
+        beatPoints.forEach((b) => {
+          const t = b.t !== null ? b.t : b.at * duration;
+          pts.push({ at: b.at, t });
+        });
+        pts.push({ at: 1, t: duration });
+        pts.sort((a, b) => a.at - b.at);
+        return pts;
+      }
+
+      // Interpola entre os pontos: cada card cai exatamente no segundo do seu momento
+      function timeForProgress(p) {
+        if (!duration) return 0;
+        const pts = timelinePoints();
+        const maxT = Math.max(0.01, duration - 0.08);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i];
+          const b = pts[i + 1];
+          if (p <= b.at) {
+            const span = b.at - a.at;
+            const k = span > 0 ? (p - a.at) / span : 0;
+            const t = a.t + (b.t - a.t) * Math.max(0, Math.min(1, k));
+            return Math.min(maxT, Math.max(0.01, t));
+          }
+        }
+        return maxT;
+      }
+
+      function activeBeatFor(progress) {
+        let idx = 0;
+        beatPoints.forEach((b) => {
+          if (progress >= b.at) idx = b.idx;
+        });
+        return idx;
+      }
 
       function unlockIOS() {
         if (iosUnlocked || !video) return;
@@ -2409,27 +2524,45 @@
 
       video.addEventListener('loadedmetadata', paintFirstFrame);
       video.addEventListener('loadeddata', paintFirstFrame);
+      video.addEventListener('seeked', () => {
+        isSeeking = false;
+        if (queuedTime !== null) {
+          const nextT = queuedTime;
+          queuedTime = null;
+          seekVideo(nextT);
+        }
+      });
       if (video.readyState >= 1) paintFirstFrame();
 
-      /* Timestamps exatos do hero-valeria.mp4 (10s):
-         0.0s–1.4s (0%–14%)  -> Frente (Beat 0)
-         1.4s–3.8s (14%–38%) -> Estante / direita (Beat 1 — oculto no mobile para respiro)
-         3.8s–6.2s (38%–62%) -> Baixo (Beat 2)
-         6.2s–10s  (62%–100%)-> Volta para a câmera (Beat 3) */
-      function updateBeats(progress) {
-        let activeIdx = 0;
-        if (progress >= 0.62) activeIdx = 3;
-        else if (progress >= 0.38) activeIdx = 2;
-        else if (progress >= 0.14) activeIdx = 1;
+      function seekVideo(t) {
+        if (!duration || video.readyState < 2) return;
+        const threshold = isMobile ? 0.14 : 0.045;
+        if (Math.abs(video.currentTime - t) < threshold) return;
+        if (isSeeking) {
+          queuedTime = t;
+          return;
+        }
+        isSeeking = true;
+        try {
+          if (typeof video.fastSeek === 'function' && isMobile) {
+            video.fastSeek(t);
+          } else {
+            video.currentTime = t;
+          }
+        } catch (e) {
+          isSeeking = false;
+        }
+      }
 
-        const isMobile = window.innerWidth < 860;
+      function updateBeats(progress) {
+        const activeIdx = activeBeatFor(progress);
         const hideForExit = isMobile && progress > 0.92;
 
         if (activeIdx !== prevActiveIdx) {
           const oldEl = beats[prevActiveIdx];
           if (oldEl) {
             oldEl.classList.add('is-leaving');
-            setTimeout(() => oldEl.classList.remove('is-leaving'), 360);
+            setTimeout(() => oldEl.classList.remove('is-leaving'), 260);
           }
           prevActiveIdx = activeIdx;
         }
@@ -2439,6 +2572,16 @@
           el.classList.toggle('is-active', shouldShow);
           el.classList.toggle('is-past', idx < activeIdx);
         });
+      }
+
+      function applyFrame() {
+        rafPending = false;
+        progressBar.style.width = (targetProgress * 100).toFixed(1) + '%';
+        updateBeats(targetProgress);
+
+        if (!prefersReduced && duration > 0 && video.readyState >= 2) {
+          seekVideo(timeForProgress(targetProgress));
+        }
       }
 
       function onScroll() {
@@ -2456,32 +2599,16 @@
         const scrollable = heroSection.offsetHeight - (window.innerHeight - headerH);
         if (scrollable <= 0) return;
 
-        const raw = (headerH - rect.top) / scrollable;
-        targetProgress = Math.max(0, Math.min(1, raw));
-      }
-
-      function tick() {
-        if (!prefersReduced) {
-          currentProgress += (targetProgress - currentProgress) * 0.16;
-          progressBar.style.width = (currentProgress * 100).toFixed(1) + '%';
-          updateBeats(currentProgress);
-
-          if (duration > 0 && video.readyState >= 2) {
-            const targetTime = Math.max(0.01, currentProgress * Math.max(0.01, duration - 0.08));
-            if (!video.seeking && Math.abs(video.currentTime - targetTime) > 0.02) {
-              try {
-                video.currentTime = targetTime;
-              } catch (e) {}
-            }
-          }
+        targetProgress = Math.max(0, Math.min(1, (headerH - rect.top) / scrollable));
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(applyFrame);
         }
-        requestAnimationFrame(tick);
       }
 
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
       onScroll();
-      requestAnimationFrame(tick);
     })();
 
     /* ===== 2. FLICK CARDS INTERATIVO (SESSÃO 2 — BLINDADO) ===== */
