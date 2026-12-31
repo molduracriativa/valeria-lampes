@@ -111,6 +111,25 @@
       margin-inline: auto;
     }
 
+    /* ===== SCROLL-TRIGGERED ANIMATION NATIVO (0 KB EXTRAS — MESMO EFEITO DO AOS) ===== */
+    [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 0.72s var(--ease-squish),
+                  transform 0.72s var(--ease-squish);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    [data-reveal="left"]  { transform: translate3d(-26px, 0, 0); }
+    [data-reveal="right"] { transform: translate3d(26px, 0, 0); }
+    [data-reveal="scale"] { transform: translate3d(0, 20px, 0) scale(0.96); }
+
+    [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
     /* ===== ANIMAÇÃO TÁTIL SOFISTICADA (ENCOLHIMENTO SUAVE NOS BOTÕES DE AÇÃO) ===== */
     .btn-header,
     .btn-primary,
@@ -122,7 +141,8 @@
       transition: transform 0.28s var(--ease-squish),
                   background-color 0.24s ease,
                   box-shadow 0.28s var(--ease-squish),
-                  border-color 0.24s ease;
+                  border-color 0.24s ease,
+                  opacity 0.28s ease;
     }
 
     .btn-header:hover,
@@ -213,11 +233,11 @@
       .btn-header { font-size: 0.86rem; padding: 0.62rem 1.05rem; }
     }
 
-    /* ===== HERO SCROLLYTELLING (BLINDADO) ===== */
+    /* ===== HERO SCROLLYTELLING (ENTRADA/SAÍDA DIRECIONAL NO CELULAR + DESKTOP BLINDADO) ===== */
     .hero-scrolly {
       position: relative;
       margin-top: var(--header-h);
-      height: 250vh;
+      height: 260vh;
       background: #231914;
     }
 
@@ -262,7 +282,7 @@
       z-index: 2;
       width: 100%;
       height: 100%;
-      padding: 1rem clamp(1rem, 2.5vw, 2.5rem) max(1rem, env(safe-area-inset-bottom));
+      padding: 1rem clamp(1rem, 2.5vw, 2.5rem) max(1.15rem, env(safe-area-inset-bottom));
       display: flex;
       align-items: flex-end;
     }
@@ -289,18 +309,51 @@
       box-shadow: 0 18px 44px rgba(20, 8, 38, 0.22);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+      transition: opacity 0.34s ease,
+                  transform 0.56s var(--ease-squish);
     }
 
-    .hero-beat[data-pos="right"],
-    .hero-beat[data-pos="right-final"] { transform: translateX(24px); }
-    .hero-beat[data-pos="top"]         { transform: translateY(-18px); }
-    .hero-beat[data-pos="left"]        { transform: translateX(-24px); }
+    /* CELULAR: cada card entra vindo da direção do olhar dela e desliza para fora ao trocar */
+    @media (max-width: 859px) {
+      /* 1. Olha para frente/direita -> entra pela direita, sai pela esquerda */
+      .hero-beat[data-pos="right"] {
+        transform: translate3d(42%, 0, 0) scale(0.95);
+      }
+      .hero-beat[data-pos="right"].is-past {
+        transform: translate3d(-40%, 8px, 0) scale(0.94);
+      }
 
-    .hero-beat.is-active {
-      opacity: 1;
-      transform: translate(0, 0);
-      pointer-events: auto;
+      /* 2. Olha para cima/direita -> desce da diagonal superior direita, sai pela esquerda */
+      .hero-beat[data-pos="top"] {
+        transform: translate3d(26%, -68px, 0) scale(0.93);
+      }
+      .hero-beat[data-pos="top"].is-past {
+        transform: translate3d(-38%, 12px, 0) scale(0.94);
+      }
+
+      /* 3. Olha para a esquerda -> entra pela esquerda, sai pela direita */
+      .hero-beat[data-pos="left"] {
+        transform: translate3d(-44%, 0, 0) scale(0.95);
+      }
+      .hero-beat[data-pos="left"].is-past {
+        transform: translate3d(40%, 8px, 0) scale(0.94);
+      }
+
+      /* 4. Volta sorrindo para a câmera -> sobe suavemente de frente */
+      .hero-beat[data-pos="right-final"] {
+        transform: translate3d(0, 48px, 0) scale(0.92);
+      }
+      .hero-beat[data-pos="right-final"].is-past {
+        transform: translate3d(0, 48px, 0) scale(0.92);
+      }
+
+      .hero-beat.is-active {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        pointer-events: auto;
+        transition-delay: 0.08s;
+      }
     }
 
     .eyebrow {
@@ -432,7 +485,9 @@
         transform: translate(34px, -50%);
       }
       .hero-beat[data-pos="right"].is-active {
+        opacity: 1;
         transform: translate(0, -50%);
+        pointer-events: auto;
       }
 
       .hero-beat[data-pos="top"] {
@@ -443,7 +498,9 @@
         transform: translate(0, -24px);
       }
       .hero-beat[data-pos="top"].is-active {
+        opacity: 1;
         transform: translate(0, 0);
+        pointer-events: auto;
       }
 
       .hero-beat[data-pos="left"] {
@@ -463,7 +520,9 @@
         font-size: 0.85rem;
       }
       .hero-beat[data-pos="left"].is-active {
+        opacity: 1;
         transform: translate(0, 0);
+        pointer-events: auto;
       }
 
       .hero-beat[data-pos="right-final"] {
@@ -474,7 +533,9 @@
         transform: translate(34px, -50%);
       }
       .hero-beat[data-pos="right-final"].is-active {
+        opacity: 1;
         transform: translate(0, -50%);
+        pointer-events: auto;
       }
 
       .btn-primary {
@@ -484,18 +545,10 @@
       }
     }
 
-    /* ===== SEÇÕES PADRÃO (OTIMIZADAS PARA PAGESPEED) ===== */
+    /* ===== SEÇÕES PADRÃO ===== */
     section.band {
       padding: clamp(3.2rem, 6.5vw, 5.2rem) 0;
       position: relative;
-      content-visibility: auto;
-      contain-intrinsic-size: 1px 560px;
-    }
-
-    section.band.band-steps,
-    section.band.band-notebook {
-      content-visibility: visible;
-      contain-intrinsic-size: auto;
     }
 
     .band-soft {
@@ -1397,10 +1450,10 @@
       justify-content: space-between;
       gap: 0.85rem;
       box-shadow: var(--sombra);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.72s var(--ease-squish);
     }
 
-    .insta-card:hover {
+    .insta-card.is-revealed:hover {
       transform: translateY(-3px);
       border-color: var(--lilas);
     }
@@ -1609,11 +1662,21 @@
       transform: scale(0.88);
     }
 
+    /* No celular, oculta o botão flutuante enquanto os cards da Hero estão na tela para não sobrepor o CTA */
+    @media (max-width: 859px) {
+      .whats-float.is-hero-hidden {
+        opacity: 0;
+        transform: scale(0.8);
+        pointer-events: none;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
       .hero-scrolly { height: auto; }
       .hero-sticky { position: relative; top: 0; height: auto; min-height: 85dvh; }
-      .hero-beat { position: relative; opacity: 1; transform: none; pointer-events: auto; margin-bottom: 1rem; }
+      .hero-beat { position: relative; opacity: 1; transform: none !important; pointer-events: auto; margin-bottom: 1rem; }
       .hero-beat:not([data-beat="0"]) { display: none; }
       .swipe-item { opacity: 1; transform: none; }
       .marquee-track { animation: none; }
@@ -1647,7 +1710,7 @@
   </header>
 
   <main>
-    <!-- 1. HERO COM VÍDEO SCROLLYTELLING (POSTER .JPEG CORRIGIDO) -->
+    <!-- 1. HERO COM VÍDEO SCROLLYTELLING -->
     <section class="hero-scrolly" id="inicio" aria-label="Apresentação Valéria Lampes">
       <div class="hero-sticky">
         <video
@@ -1715,97 +1778,99 @@
       </div>
     </section>
 
-    <!-- 2. PARA QUEM É — FLICK CARDS (BLINDADO) -->
+    <!-- 2. PARA QUEM É — FLICK CARDS (BLINDADO + REVEAL GRADUAL) -->
     <section class="band" id="para-quem">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Para quem é</span>
           <h2>Quando buscar o apoio psicopedagógico?</h2>
           <p>Arraste ou clique nos cards abaixo para ver como a avaliação ajuda a identificar potencialidades e caminhos práticos.</p>
         </div>
 
-        <div class="flick-stage" id="flickStage" aria-roledescription="carrossel" aria-label="Para quem é o atendimento psicopedagógico">
-          <!-- Card 1: Comunicação e linguagem -->
-          <article class="flick-card" data-accent="rosa">
-            <div class="flick-top">
-              <span class="flick-badge">Apoio na fala</span>
-              <span class="flick-num">01 / 04</span>
-            </div>
-            <div class="flick-illustration">
-              <img src="assets/carta1.png" alt="Ilustração de criança sorridente com balões de conversa representando comunicação e linguagem" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
-            </div>
-            <div class="flick-body">
-              <h3>Comunicação e linguagem</h3>
-              <p>Apoio sensível para crianças não verbais ou com dificuldades para se expressar, compreender e interagir no dia a dia.</p>
-            </div>
-            <div class="flick-foot">
-              <span>Deslize para o próximo</span>
-              <span>→</span>
-            </div>
-          </article>
+        <div data-reveal="scale" style="--reveal-delay: 100ms;">
+          <div class="flick-stage" id="flickStage" aria-roledescription="carrossel" aria-label="Para quem é o atendimento psicopedagógico">
+            <!-- Card 1: Comunicação e linguagem -->
+            <article class="flick-card" data-accent="rosa">
+              <div class="flick-top">
+                <span class="flick-badge">Apoio na fala</span>
+                <span class="flick-num">01 / 04</span>
+              </div>
+              <div class="flick-illustration">
+                <img src="assets/carta1.png" alt="Ilustração de criança sorridente com balões de conversa representando comunicação e linguagem" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
+              </div>
+              <div class="flick-body">
+                <h3>Comunicação e linguagem</h3>
+                <p>Apoio sensível para crianças não verbais ou com dificuldades para se expressar, compreender e interagir no dia a dia.</p>
+              </div>
+              <div class="flick-foot">
+                <span>Deslize para o próximo</span>
+                <span>→</span>
+              </div>
+            </article>
 
-          <!-- Card 2: Atenção e memória -->
-          <article class="flick-card" data-accent="amarelo">
-            <div class="flick-top">
-              <span class="flick-badge">Foco e Raciocínio</span>
-              <span class="flick-num">02 / 04</span>
-            </div>
-            <div class="flick-illustration">
-              <img src="assets/carta2.png" alt="Ilustração de criança concentrada com jogos de memória e encaixe" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
-            </div>
-            <div class="flick-body">
-              <h3>Atenção e memória</h3>
-              <p>Estimulação cognitiva lúdica com jogos e atividades práticas que fortalecem o foco, o raciocínio e a autonomia.</p>
-            </div>
-            <div class="flick-foot">
-              <span>Deslize para o próximo</span>
-              <span>→</span>
-            </div>
-          </article>
+            <!-- Card 2: Atenção e memória -->
+            <article class="flick-card" data-accent="amarelo">
+              <div class="flick-top">
+                <span class="flick-badge">Foco e Raciocínio</span>
+                <span class="flick-num">02 / 04</span>
+              </div>
+              <div class="flick-illustration">
+                <img src="assets/carta2.png" alt="Ilustração de criança concentrada com jogos de memória e encaixe" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
+              </div>
+              <div class="flick-body">
+                <h3>Atenção e memória</h3>
+                <p>Estimulação cognitiva lúdica com jogos e atividades práticas que fortalecem o foco, o raciocínio e a autonomia.</p>
+              </div>
+              <div class="flick-foot">
+                <span>Deslize para o próximo</span>
+                <span>→</span>
+              </div>
+            </article>
 
-          <!-- Card 3: Leitura, escrita e alfabetização -->
-          <article class="flick-card" data-accent="menta">
-            <div class="flick-top">
-              <span class="flick-badge">Aprendizado</span>
-              <span class="flick-num">03 / 04</span>
-            </div>
-            <div class="flick-illustration">
-              <img src="assets/carta3.png" alt="Ilustração de menina escrevendo em caderno com lápis e letras" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
-            </div>
-            <div class="flick-body">
-              <h3>Leitura e escrita</h3>
-              <p>Acompanhamento respeitoso do ritmo de aprendizagem para superar bloqueios escolares com leveza e segurança.</p>
-            </div>
-            <div class="flick-foot">
-              <span>Deslize para o próximo</span>
-              <span>→</span>
-            </div>
-          </article>
+            <!-- Card 3: Leitura, escrita e alfabetização -->
+            <article class="flick-card" data-accent="menta">
+              <div class="flick-top">
+                <span class="flick-badge">Aprendizado</span>
+                <span class="flick-num">03 / 04</span>
+              </div>
+              <div class="flick-illustration">
+                <img src="assets/carta3.png" alt="Ilustração de menina escrevendo em caderno com lápis e letras" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
+              </div>
+              <div class="flick-body">
+                <h3>Leitura e escrita</h3>
+                <p>Acompanhamento respeitoso do ritmo de aprendizagem para superar bloqueios escolares com leveza e segurança.</p>
+              </div>
+              <div class="flick-foot">
+                <span>Deslize para o próximo</span>
+                <span>→</span>
+              </div>
+            </article>
 
-          <!-- Card 4: Inclusão e apoio à família -->
-          <article class="flick-card" data-accent="azul">
-            <div class="flick-top">
-              <span class="flick-badge">Família e Escola</span>
-              <span class="flick-num">04 / 04</span>
-            </div>
-            <div class="flick-illustration">
-              <img src="assets/carta4.png" alt="Ilustração de mãe acolhendo a criança com coração de quebra-cabeça" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
-            </div>
-            <div class="flick-body">
-              <h3>Inclusão e apoio familiar</h3>
-              <p>Orientação próxima aos responsáveis e diálogo com a escola para que o desenvolvimento continue em todos os ambientes.</p>
-            </div>
-            <div class="flick-foot">
-              <span>Voltar ao primeiro</span>
-              <span>↻</span>
-            </div>
-          </article>
-        </div>
+            <!-- Card 4: Inclusão e apoio à família -->
+            <article class="flick-card" data-accent="azul">
+              <div class="flick-top">
+                <span class="flick-badge">Família e Escola</span>
+                <span class="flick-num">04 / 04</span>
+              </div>
+              <div class="flick-illustration">
+                <img src="assets/carta4.png" alt="Ilustração de mãe acolhendo a criança com coração de quebra-cabeça" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
+              </div>
+              <div class="flick-body">
+                <h3>Inclusão e apoio familiar</h3>
+                <p>Orientação próxima aos responsáveis e diálogo com a escola para que o desenvolvimento continue em todos os ambientes.</p>
+              </div>
+              <div class="flick-foot">
+                <span>Voltar ao primeiro</span>
+                <span>↻</span>
+              </div>
+            </article>
+          </div>
 
-        <div class="flick-controls">
-          <button type="button" class="flick-btn" id="flickPrev" aria-label="Card anterior">‹</button>
-          <div class="flick-dots" id="flickDots" aria-label="Indicador de cards"></div>
-          <button type="button" class="flick-btn" id="flickNext" aria-label="Próximo card">›</button>
+          <div class="flick-controls">
+            <button type="button" class="flick-btn" id="flickPrev" aria-label="Card anterior">‹</button>
+            <div class="flick-dots" id="flickDots" aria-label="Indicador de cards"></div>
+            <button type="button" class="flick-btn" id="flickNext" aria-label="Próximo card">›</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1813,7 +1878,7 @@
     <!-- 3. COMO ELA AJUDA — SWIPE ACTIONS (BLINDADO) -->
     <section class="band band-soft" id="como-ajuda">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Como ela ajuda</span>
           <h2>Um olhar atento para cada criança</h2>
           <p>Deslize ou toque em cada atendimento abaixo para ver como funciona e falar com a Valéria.</p>
@@ -1967,16 +2032,16 @@
 
     <!-- 4. CITAÇÃO DE DESTAQUE -->
     <section class="band quote-band" aria-label="Propósito do trabalho">
-      <div class="container quote-inner">
+      <div class="container quote-inner" data-reveal="scale">
         <blockquote>“Criança não verbal tem muito a dizer.”</blockquote>
         <p>Comunicação, inclusão e respeito ao tempo de cada criança fazem parte do trabalho da Valéria todos os dias.</p>
       </div>
     </section>
 
-    <!-- 5. SOBRE A VALÉRIA (EXTENSÃO .JPEG DIRETA — ZERO 404) -->
+    <!-- 5. SOBRE A VALÉRIA (BLINDADO + REVEAL GRADUAL) -->
     <section class="band" id="sobre">
       <div class="container about-grid">
-        <div class="about-photo-frame">
+        <div class="about-photo-frame" data-reveal="left">
           <img
             id="sobreValeriaImg"
             class="auto-ext-img"
@@ -1989,7 +2054,7 @@
             width="800"
             height="600" />
         </div>
-        <div>
+        <div data-reveal="right" style="--reveal-delay: 110ms;">
           <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Sobre a Valéria</span>
           <h2 style="font-size: clamp(1.6rem, 3.6vw, 2.25rem); margin-bottom: 0.9rem;">Vivência de mãe atípica e prática psicopedagógica</h2>
           <p style="color: var(--texto-suave); margin-bottom: 0.9rem;">
@@ -2000,15 +2065,15 @@
           </p>
 
           <div class="about-highlights">
-            <div class="stat-box">
+            <div class="stat-box" data-reveal style="--reveal-delay: 140ms;">
               <strong>Clínica</strong>
               <span>Atendimento individual</span>
             </div>
-            <div class="stat-box">
+            <div class="stat-box" data-reveal style="--reveal-delay: 220ms;">
               <strong>Escola (AEE)</strong>
               <span>Vivência em inclusão</span>
             </div>
-            <div class="stat-box">
+            <div class="stat-box" data-reveal style="--reveal-delay: 300ms;">
               <strong>Domiciliar</strong>
               <span>Cuidado no lar</span>
             </div>
@@ -2028,7 +2093,7 @@
       <div class="steps-scrolly" id="stepsScrolly">
         <div class="steps-sticky">
           <div class="container">
-            <div class="section-head">
+            <div class="section-head" data-reveal>
               <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Como funciona</span>
               <h2>Um caminho simples, claro e acolhedor</h2>
               <p>Do primeiro contato ao acompanhamento contínuo, você entende cada etapa com tranquilidade.</p>
@@ -2063,11 +2128,11 @@
       </div>
     </section>
 
-    <!-- 7. MATERIAL DIGITAL — CADERNO INTERATIVO COM PEEL DIAGONAL REALISTA (.JPG DIRETO — ZERO 404) -->
+    <!-- 7. MATERIAL DIGITAL — CADERNO INTERATIVO COM PEEL DIAGONAL REALISTA (BLINDADO + REVEAL) -->
     <section class="band band-notebook" id="material">
       <div class="container">
         <div class="notebook-panel">
-          <div class="nb-showcase">
+          <div class="nb-showcase" data-reveal="left">
             <div class="nb-book-wrap" id="nbBook" aria-label="Prévia interativa da Apostila de Motricidade Fina">
               <div class="nb-rings" aria-hidden="true">
                 <span class="nb-ring"></span>
@@ -2104,7 +2169,7 @@
             <span class="nb-hint">Puxe a pontinha dobrada ou arraste a folha para folhear</span>
           </div>
 
-          <div class="nb-info">
+          <div class="nb-info" data-reveal="right" style="--reveal-delay: 120ms;">
             <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Material complementar</span>
             <h2>Apostila: Pequenas mãos, grandes conquistas</h2>
             <p>
@@ -2130,17 +2195,17 @@
       </div>
     </section>
 
-    <!-- 8. DESTAQUES DO INSTAGRAM (LEVE PARA PAGESPEED) -->
+    <!-- 8. DESTAQUES DO INSTAGRAM (REVEAL ESCALONADO) -->
     <section class="band band-soft" id="instagram">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> @psicopedagoga_valeria_lampes</span>
           <h2>O trabalho na prática no Instagram</h2>
           <p>Mais de 730 publicações compartilhando jogos, atividades lúdicas e acolhimento real às famílias.</p>
         </div>
 
         <div class="insta-grid">
-          <a class="insta-card" href="https://www.instagram.com/p/DhOhBldRVhx/" target="_blank" rel="noopener noreferrer">
+          <a class="insta-card" data-reveal style="--reveal-delay: 0ms;" href="https://www.instagram.com/p/DhOhBldRVhx/" target="_blank" rel="noopener noreferrer">
             <div>
               <span class="insta-tag">Comunicação & Inclusão</span>
               <h3>Criança não verbal tem muito a dizer</h3>
@@ -2148,7 +2213,7 @@
             <span class="insta-link">Ver post no Instagram →</span>
           </a>
 
-          <a class="insta-card" href="https://www.instagram.com/reel/DgF8dY4RDx1/" target="_blank" rel="noopener noreferrer">
+          <a class="insta-card" data-reveal style="--reveal-delay: 110ms;" href="https://www.instagram.com/reel/DgF8dY4RDx1/" target="_blank" rel="noopener noreferrer">
             <div>
               <span class="insta-tag">Estimulação Cognitiva</span>
               <h3>Jogo de roleta de letras na prática</h3>
@@ -2156,7 +2221,7 @@
             <span class="insta-link">Assistir Reel →</span>
           </a>
 
-          <a class="insta-card" href="https://www.instagram.com/p/DhQXEMMRFRO/" target="_blank" rel="noopener noreferrer">
+          <a class="insta-card" data-reveal style="--reveal-delay: 220ms;" href="https://www.instagram.com/p/DhQXEMMRFRO/" target="_blank" rel="noopener noreferrer">
             <div>
               <span class="insta-tag">Clínica, AEE e Domiciliar</span>
               <h3>Gratidão às famílias acompanhadas</h3>
@@ -2167,31 +2232,31 @@
       </div>
     </section>
 
-    <!-- 9. PERGUNTAS FREQUENTES -->
+    <!-- 9. PERGUNTAS FREQUENTES (REVEAL ESCALONADO) -->
     <section class="band" id="duvidas">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Dúvidas frequentes</span>
           <h2>Informações para decidir com calma</h2>
         </div>
 
         <div class="faq-list">
-          <details class="faq-item">
+          <details class="faq-item" data-reveal style="--reveal-delay: 0ms;">
             <summary>Onde a Valéria atende?</summary>
             <p>Os atendimentos acontecem em Cabo Frio (RJ), na clínica, em escolas (AEE) e em formato domiciliar. Chame no WhatsApp para confirmar disponibilidade para o seu bairro.</p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" data-reveal style="--reveal-delay: 80ms;">
             <summary>Qual é o horário de atendimento?</summary>
             <p>De segunda a sexta-feira, das 09h às 18h (sábados e domingos fechada).</p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" data-reveal style="--reveal-delay: 160ms;">
             <summary>Quais idades são atendidas e há opção online?</summary>
             <p>A Valéria acompanha crianças, adolescentes e orienta famílias. Para confirmar a faixa etária exata e a disponibilidade de atendimento ou orientação online, basta enviar uma mensagem no WhatsApp.</p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" data-reveal style="--reveal-delay: 240ms;">
             <summary>Como faço para agendar a avaliação psicopedagógica?</summary>
             <p>Basta clicar em qualquer botão de WhatsApp desta página para falar diretamente com a Valéria pelo número (22) 99613-9293.</p>
           </details>
@@ -2202,7 +2267,7 @@
     <!-- 10. FECHO / CTA FINAL -->
     <section class="band" style="padding-top: 0;">
       <div class="container">
-        <div class="cta-final">
+        <div class="cta-final" data-reveal="scale">
           <h2>Vamos conversar sobre o desenvolvimento do seu filho?</h2>
           <p>Dê o primeiro passo com acolhimento. Clique abaixo para falar direto com a Valéria Lampes no WhatsApp.</p>
           <div class="cta-actions">
@@ -2224,7 +2289,7 @@
 
   <!-- RODAPÉ COM LOGO VERTICAL E PADRÃO INCLINADO DISCRETO (BLINDADO) -->
   <footer>
-    <div class="container">
+    <div class="container" data-reveal>
       <img
         src="assets/logo-vertical.png"
         alt="Valéria Lampes — Psicopedagoga"
@@ -2243,7 +2308,8 @@
   </footer>
 
   <!-- BOTÃO FLUTUANTE WHATSAPP -->
-  <a class="whats-float"
+  <a class="whats-float is-hero-hidden"
+     id="whatsFloat"
      href="https://wa.me/5522996139293?text=Ol%C3%A1%2C%20Val%C3%A9ria!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
      target="_blank" rel="noopener noreferrer"
      aria-label="Falar com Valéria Lampes no WhatsApp">
@@ -2290,12 +2356,39 @@
       });
     })();
 
-    /* ===== 1. HERO SCROLLYTELLING (BLINDADO) ===== */
+    /* ===== 0.5 SCROLL-TRIGGERED ANIMATION NATIVO (REVEAL GRADUAL NA ROLAGEM) ===== */
+    (function () {
+      const reveals = Array.from(document.querySelectorAll('[data-reveal]'));
+      if (!reveals.length) return;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('is-revealed'));
+        return;
+      }
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -36px 0px'
+      });
+
+      reveals.forEach((el) => io.observe(el));
+    })();
+
+    /* ===== 1. HERO SCROLLYTELLING (ENTRADA/SAÍDA DIRECIONAL NO CELULAR + DESKTOP BLINDADO) ===== */
     (function () {
       const topbar = document.getElementById('topbar');
       const heroSection = document.getElementById('inicio');
       const video = document.getElementById('heroVideo');
       const progressBar = document.getElementById('heroProgressBar');
+      const whatsFloat = document.getElementById('whatsFloat');
       const beats = Array.from(document.querySelectorAll('.hero-beat'));
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2327,20 +2420,27 @@
 
       function updateBeats(progress) {
         let activeIdx = 0;
-        if (progress >= 0.82) activeIdx = 3;
-        else if (progress >= 0.62) activeIdx = 2;
-        else if (progress >= 0.35) activeIdx = 1;
+        if (progress >= 0.80) activeIdx = 3;
+        else if (progress >= 0.58) activeIdx = 2;
+        else if (progress >= 0.32) activeIdx = 1;
 
         beats.forEach((el, idx) => {
           el.classList.toggle('is-active', idx === activeIdx);
+          el.classList.toggle('is-past', idx < activeIdx);
         });
       }
 
       function onScroll() {
         topbar.classList.toggle('scrolled', window.scrollY > 16);
-        if (prefersReduced) return;
 
         const rect = heroSection.getBoundingClientRect();
+        if (whatsFloat) {
+          const stillInHero = rect.bottom > window.innerHeight * 0.65;
+          whatsFloat.classList.toggle('is-hero-hidden', stillInHero);
+        }
+
+        if (prefersReduced) return;
+
         const headerH = topbar.offsetHeight || 64;
         const scrollable = heroSection.offsetHeight - (window.innerHeight - headerH);
         if (scrollable <= 0) return;
