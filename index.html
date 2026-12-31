@@ -312,53 +312,44 @@
       pointer-events: none;
       transform-origin: center center;
       will-change: transform, opacity;
-      transition: opacity 0.42s ease,
-                  transform 0.68s var(--ease-bloom);
+      transition: opacity 0.34s ease,
+                  transform 0.56s var(--ease-bloom);
     }
 
-    /* CELULAR: cada card nasce invisível na direção do olhar dela e cresce suave até o rodapé */
+    /* CELULAR: sem card no momento do olhar para o lado (shelf); cards nascem suaves sem vai-e-vem */
     @media (max-width: 859px) {
-      /* 1. Frente (câmera) -> cresce suave do centro para o rodapé */
-      .hero-beat[data-pos="front"] {
-        transform: translate3d(0, -76px, 0) scale(0.64);
-      }
-      .hero-beat[data-pos="front"].is-past {
-        transform: translate3d(-18%, 30px, 0) scale(0.90);
-        opacity: 0;
+      .hero-video {
+        object-position: 42% 14%;
       }
 
-      /* 2. Olha para a estante (direita) -> nasce invisível na direita e desce crescendo até o rodapé */
       .hero-beat[data-pos="shelf"] {
-        transform: translate3d(34%, -145px, 0) scale(0.54);
-      }
-      .hero-beat[data-pos="shelf"].is-past {
-        transform: translate3d(-18%, 32px, 0) scale(0.90);
-        opacity: 0;
+        display: none;
       }
 
-      /* 3. Olha para BAIXO -> nasce invisível na linha do olhar dela e desce crescendo até o rodapé */
+      .hero-beat[data-pos="front"] {
+        transform: translate3d(0, 22px, 0) scale(0.96);
+      }
+
       .hero-beat[data-pos="down"] {
-        transform: translate3d(0, -165px, 0) scale(0.52);
-      }
-      .hero-beat[data-pos="down"].is-past {
-        transform: translate3d(0, 34px, 0) scale(0.90);
-        opacity: 0;
+        transform: translate3d(0, 28px, 0) scale(0.95);
       }
 
-      /* 4. Volta para FRENTE (câmera) -> floresce suave do centro até o rodapé com o CTA final */
       .hero-beat[data-pos="front-final"] {
-        transform: translate3d(0, -90px, 0) scale(0.58);
+        transform: translate3d(0, 22px, 0) scale(0.96);
       }
-      .hero-beat[data-pos="front-final"].is-past {
-        transform: translate3d(0, 32px, 0) scale(0.90);
+
+      .hero-beat.is-leaving {
         opacity: 0;
+        transform: translate3d(0, -16px, 0) scale(0.97);
+        pointer-events: none;
+        transition: opacity 0.24s ease, transform 0.32s var(--ease-squish);
       }
 
       .hero-beat.is-active {
         opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
         pointer-events: auto;
-        transition-delay: 0.08s;
+        transition-delay: 0.06s;
       }
     }
 
@@ -1745,7 +1736,7 @@
               </div>
             </div>
 
-            <!-- Momento 1 (14%–38%): Olha para a ESTANTE (direita) -->
+            <!-- Momento 1 (14%–38%): Olha para a ESTANTE (direita) — sem card no mobile -->
             <div class="hero-beat" data-beat="1" data-pos="shelf">
               <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Olhar atento</span>
               <h2>Cada criança aprende no seu ritmo</h2>
@@ -2397,6 +2388,7 @@
       let currentProgress = 0;
       let duration = 0;
       let iosUnlocked = false;
+      let prevActiveIdx = 0;
 
       function unlockIOS() {
         if (iosUnlocked || !video) return;
@@ -2421,8 +2413,8 @@
 
       /* Timestamps exatos do hero-valeria.mp4 (10s):
          0.0s–1.4s (0%–14%)  -> Frente (Beat 0)
-         1.4s–3.8s (14%–38%) -> Olha para a estante à direita (Beat 1)
-         3.8s–6.2s (38%–62%) -> Olha para baixo (Beat 2)
+         1.4s–3.8s (14%–38%) -> Estante / direita (Beat 1 — oculto no mobile para respiro)
+         3.8s–6.2s (38%–62%) -> Baixo (Beat 2)
          6.2s–10s  (62%–100%)-> Volta para a câmera (Beat 3) */
       function updateBeats(progress) {
         let activeIdx = 0;
@@ -2430,8 +2422,21 @@
         else if (progress >= 0.38) activeIdx = 2;
         else if (progress >= 0.14) activeIdx = 1;
 
+        const isMobile = window.innerWidth < 860;
+        const hideForExit = isMobile && progress > 0.92;
+
+        if (activeIdx !== prevActiveIdx) {
+          const oldEl = beats[prevActiveIdx];
+          if (oldEl) {
+            oldEl.classList.add('is-leaving');
+            setTimeout(() => oldEl.classList.remove('is-leaving'), 360);
+          }
+          prevActiveIdx = activeIdx;
+        }
+
         beats.forEach((el, idx) => {
-          el.classList.toggle('is-active', idx === activeIdx);
+          const shouldShow = idx === activeIdx && !hideForExit;
+          el.classList.toggle('is-active', shouldShow);
           el.classList.toggle('is-past', idx < activeIdx);
         });
       }
