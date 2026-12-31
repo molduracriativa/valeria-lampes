@@ -61,6 +61,7 @@
       --sombra: 0 14px 38px rgba(38, 18, 66, 0.08);
       --max-w: 1120px;
       --ease-squish: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bloom: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @media (min-width: 860px) {
@@ -111,7 +112,7 @@
       margin-inline: auto;
     }
 
-    /* ===== SCROLL-TRIGGERED ANIMATION NATIVO (0 KB EXTRAS — MESMO EFEITO DO AOS) ===== */
+    /* ===== SCROLL-TRIGGERED ANIMATION NATIVO (0 KB EXTRAS — BLINDADO) ===== */
     [data-reveal] {
       opacity: 0;
       transform: translate3d(0, 28px, 0);
@@ -130,7 +131,7 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
 
-    /* ===== ANIMAÇÃO TÁTIL SOFISTICADA (ENCOLHIMENTO SUAVE NOS BOTÕES DE AÇÃO) ===== */
+    /* ===== ANIMAÇÃO TÁTIL SOFISTICADA NOS BOTÕES (BLINDADO) ===== */
     .btn-header,
     .btn-primary,
     .btn-secondary,
@@ -233,11 +234,11 @@
       .btn-header { font-size: 0.86rem; padding: 0.62rem 1.05rem; }
     }
 
-    /* ===== HERO SCROLLYTELLING (ENTRADA/SAÍDA DIRECIONAL NO CELULAR + DESKTOP BLINDADO) ===== */
+    /* ===== HERO SCROLLYTELLING (FRENTE -> ESTANTE -> BAIXO -> FRENTE) ===== */
     .hero-scrolly {
       position: relative;
       margin-top: var(--header-h);
-      height: 260vh;
+      height: 270vh;
       background: #231914;
     }
 
@@ -309,43 +310,48 @@
       box-shadow: 0 18px 44px rgba(20, 8, 38, 0.22);
       opacity: 0;
       pointer-events: none;
+      transform-origin: center center;
       will-change: transform, opacity;
-      transition: opacity 0.34s ease,
-                  transform 0.56s var(--ease-squish);
+      transition: opacity 0.42s ease,
+                  transform 0.68s var(--ease-bloom);
     }
 
-    /* CELULAR: cada card entra vindo da direção do olhar dela e desliza para fora ao trocar */
+    /* CELULAR: cada card nasce invisível na direção do olhar dela e cresce suave até o rodapé */
     @media (max-width: 859px) {
-      /* 1. Olha para frente/direita -> entra pela direita, sai pela esquerda */
-      .hero-beat[data-pos="right"] {
-        transform: translate3d(42%, 0, 0) scale(0.95);
+      /* 1. Frente (câmera) -> cresce suave do centro para o rodapé */
+      .hero-beat[data-pos="front"] {
+        transform: translate3d(0, -76px, 0) scale(0.64);
       }
-      .hero-beat[data-pos="right"].is-past {
-        transform: translate3d(-40%, 8px, 0) scale(0.94);
-      }
-
-      /* 2. Olha para cima/direita -> desce da diagonal superior direita, sai pela esquerda */
-      .hero-beat[data-pos="top"] {
-        transform: translate3d(26%, -68px, 0) scale(0.93);
-      }
-      .hero-beat[data-pos="top"].is-past {
-        transform: translate3d(-38%, 12px, 0) scale(0.94);
+      .hero-beat[data-pos="front"].is-past {
+        transform: translate3d(-18%, 30px, 0) scale(0.90);
+        opacity: 0;
       }
 
-      /* 3. Olha para a esquerda -> entra pela esquerda, sai pela direita */
-      .hero-beat[data-pos="left"] {
-        transform: translate3d(-44%, 0, 0) scale(0.95);
+      /* 2. Olha para a estante (direita) -> nasce invisível na direita e desce crescendo até o rodapé */
+      .hero-beat[data-pos="shelf"] {
+        transform: translate3d(34%, -145px, 0) scale(0.54);
       }
-      .hero-beat[data-pos="left"].is-past {
-        transform: translate3d(40%, 8px, 0) scale(0.94);
+      .hero-beat[data-pos="shelf"].is-past {
+        transform: translate3d(-18%, 32px, 0) scale(0.90);
+        opacity: 0;
       }
 
-      /* 4. Volta sorrindo para a câmera -> sobe suavemente de frente */
-      .hero-beat[data-pos="right-final"] {
-        transform: translate3d(0, 48px, 0) scale(0.92);
+      /* 3. Olha para BAIXO -> nasce invisível na linha do olhar dela e desce crescendo até o rodapé */
+      .hero-beat[data-pos="down"] {
+        transform: translate3d(0, -165px, 0) scale(0.52);
       }
-      .hero-beat[data-pos="right-final"].is-past {
-        transform: translate3d(0, 48px, 0) scale(0.92);
+      .hero-beat[data-pos="down"].is-past {
+        transform: translate3d(0, 34px, 0) scale(0.90);
+        opacity: 0;
+      }
+
+      /* 4. Volta para FRENTE (câmera) -> floresce suave do centro até o rodapé com o CTA final */
+      .hero-beat[data-pos="front-final"] {
+        transform: translate3d(0, -90px, 0) scale(0.58);
+      }
+      .hero-beat[data-pos="front-final"].is-past {
+        transform: translate3d(0, 32px, 0) scale(0.90);
+        opacity: 0;
       }
 
       .hero-beat.is-active {
@@ -447,7 +453,7 @@
 
     @media (min-width: 860px) {
       .hero-scrolly {
-        height: 320vh;
+        height: 330vh;
       }
 
       .hero-video {
@@ -469,7 +475,7 @@
       .hero-beat {
         margin-inline: 0;
         padding: 1.6rem 1.7rem;
-        max-width: 410px;
+        max-width: 415px;
       }
 
       .hero-beat p {
@@ -477,64 +483,60 @@
         margin-bottom: 1rem;
       }
 
-      .hero-beat[data-pos="right"] {
+      /* 1. Frente -> lateral direita centralizada */
+      .hero-beat[data-pos="front"] {
         left: auto;
         right: 0;
         bottom: auto;
         top: 52%;
-        transform: translate(34px, -50%);
+        transform: translate3d(26px, -50%, 0) scale(0.86);
       }
-      .hero-beat[data-pos="right"].is-active {
+      .hero-beat[data-pos="front"].is-active {
         opacity: 1;
-        transform: translate(0, -50%);
+        transform: translate3d(0, -50%, 0) scale(1);
         pointer-events: auto;
       }
 
-      .hero-beat[data-pos="top"] {
+      /* 2. Olha para a estante -> parte superior direita na linha do olhar dela */
+      .hero-beat[data-pos="shelf"] {
         left: auto;
         right: 2%;
         bottom: auto;
-        top: 4%;
-        transform: translate(0, -24px);
-      }
-      .hero-beat[data-pos="top"].is-active {
-        opacity: 1;
-        transform: translate(0, 0);
-        pointer-events: auto;
-      }
-
-      .hero-beat[data-pos="left"] {
-        left: 0;
-        right: auto;
-        bottom: auto;
         top: 10%;
-        width: clamp(210px, 21vw, 265px);
-        max-width: 265px;
-        padding: 1.15rem 1.2rem;
-        transform: translate(-28px, 0);
+        transform: translate3d(-26px, 14px, 0) scale(0.76);
       }
-      .hero-beat[data-pos="left"] h2 {
-        font-size: 1.28rem;
-      }
-      .hero-beat[data-pos="left"] p {
-        font-size: 0.85rem;
-      }
-      .hero-beat[data-pos="left"].is-active {
+      .hero-beat[data-pos="shelf"].is-active {
         opacity: 1;
-        transform: translate(0, 0);
+        transform: translate3d(0, 0, 0) scale(1);
         pointer-events: auto;
       }
 
-      .hero-beat[data-pos="right-final"] {
+      /* 3. Olha para BAIXO -> posicionado exatamente na direção do olhar dela (colo/braços) */
+      .hero-beat[data-pos="down"] {
+        left: 36%;
+        right: auto;
+        bottom: 4%;
+        top: auto;
+        max-width: 390px;
+        transform: translate3d(-50%, -64px, 0) scale(0.74);
+      }
+      .hero-beat[data-pos="down"].is-active {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0) scale(1);
+        pointer-events: auto;
+      }
+
+      /* 4. Volta para FRENTE (câmera) -> CTA final à direita */
+      .hero-beat[data-pos="front-final"] {
         left: auto;
         right: 0;
         bottom: auto;
         top: 52%;
-        transform: translate(34px, -50%);
+        transform: translate3d(26px, -50%, 0) scale(0.86);
       }
-      .hero-beat[data-pos="right-final"].is-active {
+      .hero-beat[data-pos="front-final"].is-active {
         opacity: 1;
-        transform: translate(0, -50%);
+        transform: translate3d(0, -50%, 0) scale(1);
         pointer-events: auto;
       }
 
@@ -1662,7 +1664,6 @@
       transform: scale(0.88);
     }
 
-    /* No celular, oculta o botão flutuante enquanto os cards da Hero estão na tela para não sobrepor o CTA */
     @media (max-width: 859px) {
       .whats-float.is-hero-hidden {
         opacity: 0;
@@ -1710,7 +1711,7 @@
   </header>
 
   <main>
-    <!-- 1. HERO COM VÍDEO SCROLLYTELLING -->
+    <!-- 1. HERO COM VÍDEO SCROLLYTELLING (FRENTE -> ESTANTE -> BAIXO -> FRENTE) -->
     <section class="hero-scrolly" id="inicio" aria-label="Apresentação Valéria Lampes">
       <div class="hero-sticky">
         <video
@@ -1728,8 +1729,8 @@
 
         <div class="hero-stage">
           <div class="hero-beats-wrap">
-            <!-- Momento 0 (0%–35%): Olha para frente / DIREITA -->
-            <div class="hero-beat is-active" data-beat="0" data-pos="right">
+            <!-- Momento 0 (0%–14%): Olha para FRENTE (câmera) -->
+            <div class="hero-beat is-active" data-beat="0" data-pos="front">
               <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Psicopedagogia • Cabo Frio (RJ)</span>
               <h1>Desenvolvimento infantil com acolhimento e propósito</h1>
               <p>Para famílias que querem entender como ajudar a criança a aprender, se comunicar e se desenvolver no ritmo dela.</p>
@@ -1744,22 +1745,22 @@
               </div>
             </div>
 
-            <!-- Momento 1 (35%–62%): Olha para CIMA -->
-            <div class="hero-beat" data-beat="1" data-pos="top">
+            <!-- Momento 1 (14%–38%): Olha para a ESTANTE (direita) -->
+            <div class="hero-beat" data-beat="1" data-pos="shelf">
               <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Olhar atento</span>
-              <h2>Cada criança tem um jeito único de aprender</h2>
-              <p>Estimulação cognitiva com jogos e atividades para linguagem, comunicação não verbal, atenção, memória e alfabetização.</p>
+              <h2>Cada criança aprende no seu ritmo</h2>
+              <p>Estimulação cognitiva com jogos para linguagem, comunicação não verbal, atenção, memória e alfabetização.</p>
             </div>
 
-            <!-- Momento 2 (62%–82%): Olha para a ESQUERDA -->
-            <div class="hero-beat" data-beat="2" data-pos="left">
+            <!-- Momento 2 (38%–62%): Olha para BAIXO -->
+            <div class="hero-beat" data-beat="2" data-pos="down">
               <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Atuação integrada</span>
               <h2>Clínica, escola (AEE) e domicílio</h2>
-              <p>Vivência de mãe atípica e prática psicopedagógica para crianças, adolescentes e famílias.</p>
+              <p>Vivência de mãe atípica e prática psicopedagógica para acompanhar crianças, adolescentes e famílias.</p>
             </div>
 
-            <!-- Momento 3 (82%–100%): Volta para a CÂMERA -->
-            <div class="hero-beat" data-beat="3" data-pos="right-final">
+            <!-- Momento 3 (62%–100%): Volta para FRENTE (câmera) -->
+            <div class="hero-beat" data-beat="3" data-pos="front-final">
               <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Primeiro passo</span>
               <h2>Vamos conversar sobre o seu filho?</h2>
               <p>Atendimento de segunda a sexta, das 09h às 18h, em Cabo Frio (RJ).</p>
@@ -2382,7 +2383,7 @@
       reveals.forEach((el) => io.observe(el));
     })();
 
-    /* ===== 1. HERO SCROLLYTELLING (ENTRADA/SAÍDA DIRECIONAL NO CELULAR + DESKTOP BLINDADO) ===== */
+    /* ===== 1. HERO SCROLLYTELLING (SINCRONIZADO: FRENTE -> ESTANTE -> BAIXO -> FRENTE) ===== */
     (function () {
       const topbar = document.getElementById('topbar');
       const heroSection = document.getElementById('inicio');
@@ -2418,11 +2419,16 @@
       video.addEventListener('loadeddata', paintFirstFrame);
       if (video.readyState >= 1) paintFirstFrame();
 
+      /* Timestamps exatos do hero-valeria.mp4 (10s):
+         0.0s–1.4s (0%–14%)  -> Frente (Beat 0)
+         1.4s–3.8s (14%–38%) -> Olha para a estante à direita (Beat 1)
+         3.8s–6.2s (38%–62%) -> Olha para baixo (Beat 2)
+         6.2s–10s  (62%–100%)-> Volta para a câmera (Beat 3) */
       function updateBeats(progress) {
         let activeIdx = 0;
-        if (progress >= 0.80) activeIdx = 3;
-        else if (progress >= 0.58) activeIdx = 2;
-        else if (progress >= 0.32) activeIdx = 1;
+        if (progress >= 0.62) activeIdx = 3;
+        else if (progress >= 0.38) activeIdx = 2;
+        else if (progress >= 0.14) activeIdx = 1;
 
         beats.forEach((el, idx) => {
           el.classList.toggle('is-active', idx === activeIdx);
