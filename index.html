@@ -11,14 +11,27 @@
   <link rel="icon" type="image/png" href="assets/logo-circular.png" />
   <link rel="apple-touch-icon" href="assets/logo-circular.png" />
 
-  <!-- Open Graph / Compartilhamento WhatsApp e Instagram -->
+  <!-- Open Graph / Prévia WhatsApp e Instagram (Cloudinary otimizado para < 300 KB) -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Valéria Lampes — Psicopedagoga" />
   <meta property="og:title" content="Valéria Lampes | Psicopedagoga em Cabo Frio (RJ)" />
   <meta property="og:description" content="Desenvolvimento infantil com acolhimento e propósito. Atendimento clínico, escolar (AEE) e domiciliar em Cabo Frio (RJ)." />
-  <meta property="og:image" content="assets/hero-poster.jpg" />
+  <meta property="og:image" content="https://res.cloudinary.com/dtshawz5x/image/upload/f_jpg,q_80,w_1200/v1798741202/minha-arte_phnab6.png" />
+  <meta property="og:image:secure_url" content="https://res.cloudinary.com/dtshawz5x/image/upload/f_jpg,q_80,w_1200/v1798741202/minha-arte_phnab6.png" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Valéria Lampes — Psicopedagoga em Cabo Frio (RJ)" />
 
-  <!-- Preload do poster para LCP rápido no PageSpeed Mobile -->
-  <link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high" />
+  <!-- Twitter / Preview fallback -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Valéria Lampes | Psicopedagoga em Cabo Frio (RJ)" />
+  <meta name="twitter:description" content="Desenvolvimento infantil com acolhimento e propósito. Atendimento clínico, escolar (AEE) e domiciliar em Cabo Frio (RJ)." />
+  <meta name="twitter:image" content="https://res.cloudinary.com/dtshawz5x/image/upload/f_jpg,q_80,w_1200/v1798741202/minha-arte_phnab6.png" />
+
+  <!-- Preload do poster exato da Hero (.jpeg) para LCP imediato no PageSpeed -->
+  <link rel="preload" as="image" href="assets/hero-poster.jpeg" fetchpriority="high" />
 
   <!-- Google Fonts otimizadas -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1139,7 +1152,7 @@
       }
     }
 
-    /* ===== SESSÃO 7: CADERNO INTERATIVO — PEEL DIAGONAL REALISTA DE PAPEL ===== */
+    /* ===== SESSÃO 7: CADERNO INTERATIVO — PEEL DIAGONAL REALISTA DE PAPEL (BLINDADO) ===== */
     .band-notebook {
       background: linear-gradient(135deg, #FFF7E2 0%, #FCEBF0 100%);
       border-top: 1px solid rgba(62, 32, 109, 0.08);
@@ -1183,7 +1196,6 @@
       }
     }
 
-    /* Corpo físico do caderno */
     .nb-stack {
       position: relative;
       width: 100%;
@@ -1209,7 +1221,6 @@
       cursor: grabbing;
     }
 
-    /* Imagens de origem (carregamento + detecção automática de extensão) */
     .nb-preload-imgs {
       position: absolute;
       width: 1px;
@@ -1219,7 +1230,6 @@
       pointer-events: none;
     }
 
-    /* Argolas da espiral do caderno na lateral esquerda */
     .nb-rings {
       position: absolute;
       left: 2px;
@@ -1637,7 +1647,7 @@
   </header>
 
   <main>
-    <!-- 1. HERO COM VÍDEO SCROLLYTELLING (BLINDADO) -->
+    <!-- 1. HERO COM VÍDEO SCROLLYTELLING (POSTER .JPEG CORRIGIDO) -->
     <section class="hero-scrolly" id="inicio" aria-label="Apresentação Valéria Lampes">
       <div class="hero-sticky">
         <video
@@ -1646,7 +1656,7 @@
           muted
           playsinline
           preload="auto"
-          poster="assets/hero-poster.jpg"
+          poster="assets/hero-poster.jpeg"
           aria-hidden="true">
           <source src="assets/hero-valeria.mp4" type="video/mp4" />
         </video>
@@ -1963,16 +1973,16 @@
       </div>
     </section>
 
-    <!-- 5. SOBRE A VALÉRIA (BLINDADO) -->
+    <!-- 5. SOBRE A VALÉRIA (EXTENSÃO .JPEG DIRETA — ZERO 404) -->
     <section class="band" id="sobre">
       <div class="container about-grid">
         <div class="about-photo-frame">
           <img
             id="sobreValeriaImg"
             class="auto-ext-img"
-            src="assets/sobre-valeria.webp"
+            src="assets/sobre-valeria.jpeg"
             data-base="assets/sobre-valeria"
-            data-fallback="assets/hero-poster.jpg"
+            data-fallback="assets/hero-poster.jpeg"
             alt="Valéria Lampes — Psicopedagoga em seu consultório"
             loading="lazy"
             decoding="async"
@@ -2053,11 +2063,10 @@
       </div>
     </section>
 
-    <!-- 7. MATERIAL DIGITAL — CADERNO INTERATIVO COM PEEL DIAGONAL REALISTA -->
+    <!-- 7. MATERIAL DIGITAL — CADERNO INTERATIVO COM PEEL DIAGONAL REALISTA (.JPG DIRETO — ZERO 404) -->
     <section class="band band-notebook" id="material">
       <div class="container">
         <div class="notebook-panel">
-          <!-- Caderno interativo com dobra diagonal realista -->
           <div class="nb-showcase">
             <div class="nb-book-wrap" id="nbBook" aria-label="Prévia interativa da Apostila de Motricidade Fina">
               <div class="nb-rings" aria-hidden="true">
@@ -2077,13 +2086,13 @@
                 <canvas class="nb-canvas" id="nbCanvas" aria-label="Folheie as 5 páginas da apostila arrastando o canto inferior direito"></canvas>
               </div>
 
-              <!-- Imagens-fonte (5 páginas com detecção automática de extensão) -->
+              <!-- Imagens-fonte (5 páginas .jpg diretas + fallback de extensão) -->
               <div class="nb-preload-imgs" aria-hidden="true">
-                <img class="auto-ext-img nb-src-img" src="assets/apostila1.webp" data-base="assets/apostila1" alt="Apostila Motricidade Fina — Página 1 (Capa)" decoding="async" />
-                <img class="auto-ext-img nb-src-img" src="assets/apostila2.webp" data-base="assets/apostila2" alt="Apostila Motricidade Fina — Página 2 (Apresentação)" decoding="async" />
-                <img class="auto-ext-img nb-src-img" src="assets/apostila3.webp" data-base="assets/apostila3" alt="Apostila Motricidade Fina — Página 3 (Siga o caminho das cores)" decoding="async" />
-                <img class="auto-ext-img nb-src-img" src="assets/apostila4.webp" data-base="assets/apostila4" alt="Apostila Motricidade Fina — Página 4 (Leve os pássaros para seus ninhos)" decoding="async" />
-                <img class="auto-ext-img nb-src-img" src="assets/apostila5.webp" data-base="assets/apostila5" alt="Apostila Motricidade Fina — Página 5 (Traçados marinhos)" decoding="async" />
+                <img class="auto-ext-img nb-src-img" src="assets/apostila1.jpg" data-base="assets/apostila1" alt="Apostila Motricidade Fina — Página 1 (Capa)" decoding="async" />
+                <img class="auto-ext-img nb-src-img" src="assets/apostila2.jpg" data-base="assets/apostila2" alt="Apostila Motricidade Fina — Página 2 (Apresentação)" decoding="async" />
+                <img class="auto-ext-img nb-src-img" src="assets/apostila3.jpg" data-base="assets/apostila3" alt="Apostila Motricidade Fina — Página 3 (Siga o caminho das cores)" decoding="async" />
+                <img class="auto-ext-img nb-src-img" src="assets/apostila4.jpg" data-base="assets/apostila4" alt="Apostila Motricidade Fina — Página 4 (Leve os pássaros para seus ninhos)" decoding="async" />
+                <img class="auto-ext-img nb-src-img" src="assets/apostila5.jpg" data-base="assets/apostila5" alt="Apostila Motricidade Fina — Página 5 (Traçados marinhos)" decoding="async" />
               </div>
             </div>
 
@@ -2095,7 +2104,6 @@
             <span class="nb-hint">Puxe a pontinha dobrada ou arraste a folha para folhear</span>
           </div>
 
-          <!-- Informações + CTA da Apostila -->
           <div class="nb-info">
             <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Material complementar</span>
             <h2>Apostila: Pequenas mãos, grandes conquistas</h2>
@@ -2245,30 +2253,31 @@
   </a>
 
   <script>
-    /* ===== 0. DETECTOR AUTOMÁTICO DE EXTENSÃO (SOBRE-VALERIA + APOSTILA 1..5) ===== */
+    /* ===== 0. FALLBACK DE EXTENSÃO (SÓ DISPARA SE O ARQUIVO INICIAL FALHAR) ===== */
     (function () {
       const imgs = document.querySelectorAll('.auto-ext-img');
       imgs.forEach((img) => {
         const base = img.dataset.base;
         if (!base) return;
         const fallback = img.dataset.fallback || '';
-        const candidates = [
-          base + '.webp',
-          base + '.png',
+        const currentSrc = img.getAttribute('src') || '';
+        const allCandidates = [
           base + '.jpg',
           base + '.jpeg',
-          base + '.WEBP',
-          base + '.PNG',
+          base + '.webp',
+          base + '.png',
           base + '.JPG',
-          base + '.JPEG'
-        ];
-        if (fallback) candidates.push(fallback);
+          base + '.JPEG',
+          base + '.WEBP',
+          base + '.PNG'
+        ].filter((c) => c !== currentSrc);
+        if (fallback && fallback !== currentSrc) allCandidates.push(fallback);
 
-        let idx = 0;
+        let idx = -1;
         function tryNext() {
           idx += 1;
-          if (idx < candidates.length) {
-            img.src = candidates[idx];
+          if (idx < allCandidates.length) {
+            img.src = allCandidates[idx];
           } else {
             img.removeEventListener('error', tryNext);
           }
@@ -2619,7 +2628,7 @@
       updateStepsOnScroll();
     })();
 
-    /* ===== 5. CADERNO REALISTA COM DOBRA DIAGONAL DE PAPEL (SESSÃO 7) ===== */
+    /* ===== 5. CADERNO REALISTA COM DOBRA DIAGONAL DE PAPEL (SESSÃO 7 — BLINDADO) ===== */
     (function () {
       const book = document.getElementById('nbBook');
       const canvas = document.getElementById('nbCanvas');
@@ -2637,13 +2646,10 @@
       let H = 445;
       let inView = true;
 
-      // Estado da dobra: 'idle' | 'drag-next' | 'drag-prev' | 'anim'
       let state = 'idle';
       let hoverCorner = false;
       let tip = { x: 260, y: 385 };
       let targetTip = { x: 260, y: 385 };
-
-      // Animação interpolada
       let anim = null;
 
       function updateStatus() {
@@ -2674,12 +2680,10 @@
         return base + pulse * 11;
       }
 
-      // Garante que a ponta dobrada respeite os limites físicos da lombada esquerda
       function constrainTip(px, py) {
         let x = px;
         let y = py;
 
-        // Limite 1: raio W a partir da base da lombada (0, H)
         const dxB = x;
         const dyB = y - H;
         const distB = Math.hypot(dxB, dyB);
@@ -2688,7 +2692,6 @@
           y = H + (dyB / distB) * W;
         }
 
-        // Limite 2: diagonal D a partir do topo da lombada (0, 0)
         const diag = Math.hypot(W, H);
         const distT = Math.hypot(x, y);
         if (distT > diag && distT > 0.001) {
@@ -2696,13 +2699,11 @@
           y = (y / distT) * diag;
         }
 
-        // Mantém inclinação diagonal suave e orgânica
         if (y > H - 2) y = H - 2;
         if (x > W - 2) x = W - 2;
         return { x, y };
       }
 
-      // Recorte exato de polígono por semi-plano (Sutherland-Hodgman)
       function clipHalfPlane(poly, mx, my, nx, ny, keepPositive) {
         const out = [];
         const len = poly.length;
@@ -2774,7 +2775,6 @@
       function renderCurl(frontImg, nextImg, p, showLabel) {
         ctx.clearRect(0, 0, W, H);
 
-        // 1. Próxima página (por baixo)
         drawCover(nextImg);
         drawSpineShadow();
 
@@ -2802,7 +2802,6 @@
         const keepPoly = clipHalfPlane(rectPoly, mx, my, nx, ny, false);
         const peeledPoly = clipHalfPlane(rectPoly, mx, my, nx, ny, true);
 
-        // 2. Sombra projetada da folha erguida sobre a próxima página
         if (peeledPoly.length >= 3) {
           ctx.save();
           tracePoly(peeledPoly);
@@ -2821,7 +2820,6 @@
           ctx.restore();
         }
 
-        // 3. Página atual (lado ainda apoiado à esquerda da dobra)
         if (keepPoly.length >= 3) {
           ctx.save();
           tracePoly(keepPoly);
@@ -2831,7 +2829,6 @@
           ctx.restore();
         }
 
-        // 4. Verso dobrado da folha (reflexo exato da área puxada)
         if (peeledPoly.length >= 3) {
           const backPoly = peeledPoly.map((pt) => {
             const s = (pt.x - mx) * nx + (pt.y - my) * ny;
@@ -2841,7 +2838,6 @@
             };
           });
 
-          // Sombra suave da aba virada sobre a página da frente
           ctx.save();
           ctx.shadowColor = 'rgba(38, 18, 66, 0.22)';
           ctx.shadowBlur = Math.min(26, Math.max(10, dist * 0.12));
@@ -2852,16 +2848,13 @@
           ctx.fill();
           ctx.restore();
 
-          // Recorte do verso da folha
           ctx.save();
           tracePoly(backPoly);
           ctx.clip();
 
-          // Papel branco quente
           ctx.fillStyle = '#FCFBFD';
           ctx.fillRect(0, 0, W, H);
 
-          // Transparência suave espelhada do conteúdo da frente (como papel real)
           ctx.save();
           const k = 2 * (mx * nx + my * ny);
           ctx.transform(
@@ -2876,7 +2869,6 @@
           drawCover(frontImg);
           ctx.restore();
 
-          // Extensão da aba para sombreamento cilíndrico realista
           let maxBack = 0;
           for (let i = 0; i < backPoly.length; i++) {
             const d = -((backPoly[i].x - mx) * nx + (backPoly[i].y - my) * ny);
@@ -2884,7 +2876,6 @@
           }
           const span = Math.max(24, maxBack);
 
-          // Sombreamento cilíndrico (vinco -> brilho do papel -> borda suave)
           const cyl = ctx.createLinearGradient(
             mx, my,
             mx - nx * span, my - ny * span
@@ -2898,7 +2889,6 @@
           ctx.fillStyle = cyl;
           ctx.fillRect(0, 0, W, H);
 
-          // Etiqueta "puxe" acompanhando a ponta dobrada (some suavemente ao puxar)
           const labelAlpha = showLabel
             ? Math.max(0, Math.min(1, 1 - (dist - 108) / 48))
             : 0;
@@ -2920,7 +2910,6 @@
 
           ctx.restore();
 
-          // Contorno delicado para definir o papel branco sobre páginas claras
           ctx.save();
           tracePoly(backPoly);
           ctx.strokeStyle = 'rgba(62, 32, 109, 0.12)';
@@ -3065,7 +3054,6 @@
         }
       }
 
-      // Loop otimizado (só anima enquanto o caderno estiver visível na tela)
       let rafId = null;
       function loop(now) {
         if (!inView && state === 'idle') {
@@ -3088,7 +3076,6 @@
         io.observe(book);
       }
 
-      // Botões ‹ e ›
       prevBtn.addEventListener('click', () => {
         if (state === 'anim') return;
         startTurnPrev(null);
@@ -3101,7 +3088,6 @@
         ensureLoop();
       });
 
-      // Interação por toque e mouse
       let pointerActive = false;
       let pointerId = null;
       let startX = 0;
@@ -3127,7 +3113,6 @@
         const dx = pos.x - startX;
         const dy = pos.y - startY;
 
-        // No celular, se o usuário estiver rolando verticalmente fora da dobra, não trava o scroll
         if (!dragLocked) {
           if (Math.hypot(dx, dy) < 6) return;
           if (!startedInCorner && Math.abs(dy) > Math.abs(dx) * 1.35) {
@@ -3152,12 +3137,10 @@
         lastX = pos.x;
         lastTime = now;
 
-        // Mapeamento natural: puxar até a borda esquerda completa a dobra até a lombada
         const mappedX = state === 'drag-next'
           ? (pos.x - W * 0.12) * 1.25 - W * 0.12
           : (pos.x - W * 0.25) * 1.35;
 
-        // Leve elevação orgânica no meio do trajeto (igual papel real)
         const progress = Math.max(0, Math.min(1, (W - mappedX) / (W * 1.8)));
         const naturalY = Math.min(pos.y, H - Math.sin(progress * Math.PI) * H * 0.10 - 8);
 
@@ -3187,7 +3170,6 @@
         const pos = getLocalPos(e);
 
         if (!dragLocked) {
-          // Clique simples: lado esquerdo volta, canto "puxe" ou resto avança
           if (pos.x < W * 0.26) startTurnPrev(null);
           else startTurnNext(null);
           ensureLoop();
@@ -3222,7 +3204,6 @@
         hoverCorner = false;
       });
 
-      // Redesenha assim que cada imagem da apostila terminar de carregar
       imgs.forEach((img) => {
         img.addEventListener('load', () => {
           drawFrame(performance.now());
