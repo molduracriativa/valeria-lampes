@@ -1,0 +1,3239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Valéria Lampes | Psicopedagoga em Cabo Frio (RJ)</title>
+  <meta name="description" content="Valéria Lampes — Psicopedagoga em Cabo Frio (RJ) e mãe atípica. Desenvolvimento infantil com acolhimento e propósito na clínica, na escola (AEE) e em domicílio. Agende sua avaliação no WhatsApp." />
+  <meta name="theme-color" content="#3E206D" />
+
+  <!-- Favicon oficial (Logo Circular) -->
+  <link rel="icon" type="image/png" href="assets/logo-circular.png" />
+  <link rel="apple-touch-icon" href="assets/logo-circular.png" />
+
+  <!-- Open Graph / Compartilhamento WhatsApp e Instagram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Valéria Lampes | Psicopedagoga em Cabo Frio (RJ)" />
+  <meta property="og:description" content="Desenvolvimento infantil com acolhimento e propósito. Atendimento clínico, escolar (AEE) e domiciliar em Cabo Frio (RJ)." />
+  <meta property="og:image" content="assets/hero-poster.jpg" />
+
+  <!-- Preload do poster para LCP rápido no PageSpeed Mobile -->
+  <link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high" />
+
+  <!-- Google Fonts otimizadas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --header-h: 64px;
+      --roxo: #3E206D;
+      --roxo-escuro: #261242;
+      --lilas: #8B6A94;
+      --rosa: #F2C2CE;
+      --amarelo: #F7DC88;
+      --menta: #8ED8CC;
+      --azul: #A4D4EE;
+      --creme: #FDFBF7;
+      --creme-2: #F6F1FA;
+      --branco: #FFFFFF;
+      --texto: #2D2338;
+      --texto-suave: #5D526B;
+      --borda: rgba(62, 32, 109, 0.12);
+      --whats: #1F9D55;
+      --whats-hover: #178044;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --sombra: 0 14px 38px rgba(38, 18, 66, 0.08);
+      --max-w: 1120px;
+      --ease-squish: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 860px) {
+      :root {
+        --header-h: 72px;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--creme);
+      color: var(--texto);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--roxo);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-w));
+      margin-inline: auto;
+    }
+
+    /* ===== ANIMAÇÃO TÁTIL SOFISTICADA (ENCOLHIMENTO SUAVE NOS BOTÕES DE AÇÃO) ===== */
+    .btn-header,
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline-light,
+    .swipe-cta,
+    .whats-float {
+      will-change: transform;
+      transition: transform 0.28s var(--ease-squish),
+                  background-color 0.24s ease,
+                  box-shadow 0.28s var(--ease-squish),
+                  border-color 0.24s ease;
+    }
+
+    .btn-header:hover,
+    .btn-primary:hover,
+    .btn-secondary:hover,
+    .btn-outline-light:hover,
+    .swipe-cta:hover {
+      transform: scale(0.965);
+    }
+
+    .btn-header:active,
+    .btn-primary:active,
+    .btn-secondary:active,
+    .btn-outline-light:active,
+    .swipe-cta:active {
+      transform: scale(0.93);
+    }
+
+    /* ===== HEADER FIXO BRANCO PURO (BLINDADO) ===== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      background: #FFFFFF;
+      border-bottom: 1px solid rgba(62, 32, 109, 0.10);
+      box-shadow: 0 4px 18px rgba(38, 18, 66, 0.06);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .topbar.scrolled {
+      box-shadow: 0 8px 26px rgba(38, 18, 66, 0.10);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-logo img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      filter: contrast(1.12) saturate(1.18);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--texto-suave);
+    }
+
+    .nav-links a:hover {
+      color: var(--roxo);
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--roxo);
+      color: var(--branco);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.56rem 0.95rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(62, 32, 109, 0.20);
+      white-space: nowrap;
+    }
+
+    .btn-header:hover {
+      background: var(--roxo-escuro);
+      box-shadow: 0 4px 10px rgba(38, 18, 66, 0.22);
+    }
+
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+      .brand-logo img { height: 50px; }
+      .btn-header { font-size: 0.86rem; padding: 0.62rem 1.05rem; }
+    }
+
+    /* ===== HERO SCROLLYTELLING (BLINDADO) ===== */
+    .hero-scrolly {
+      position: relative;
+      margin-top: var(--header-h);
+      height: 250vh;
+      background: #231914;
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100dvh - var(--header-h));
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: #231914;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 34% 8%;
+      background: #231914;
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(28, 16, 42, 0.84) 0%,
+        rgba(28, 16, 42, 0.26) 36%,
+        rgba(28, 16, 42, 0.03) 70%,
+        rgba(28, 16, 42, 0.08) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 1rem clamp(1rem, 2.5vw, 2.5rem) max(1rem, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-beats-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-beat {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 420px;
+      margin-inline: auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: var(--radius-lg);
+      padding: 1.05rem 1.15rem;
+      box-shadow: 0 18px 44px rgba(20, 8, 38, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-beat[data-pos="right"],
+    .hero-beat[data-pos="right-final"] { transform: translateX(24px); }
+    .hero-beat[data-pos="top"]         { transform: translateY(-18px); }
+    .hero-beat[data-pos="left"]        { transform: translateX(-24px); }
+
+    .hero-beat.is-active {
+      opacity: 1;
+      transform: translate(0, 0);
+      pointer-events: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--roxo);
+      background: var(--creme-2);
+      border: 1px solid rgba(62, 32, 109, 0.14);
+      padding: 0.3rem 0.72rem 0.3rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .eyebrow-icon {
+      width: 17px;
+      height: 17px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .hero-beat h1 {
+      font-size: clamp(1.3rem, 4.4vw, 2.05rem);
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-beat h2 {
+      font-size: clamp(1.18rem, 3.6vw, 1.65rem);
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-beat p {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-beat p:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 100%;
+      background: var(--whats);
+      color: var(--branco);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.82rem 1.2rem;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(31, 157, 85, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--whats-hover);
+      box-shadow: 0 5px 14px rgba(31, 157, 85, 0.26);
+    }
+
+    .hero-scroll-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--lilas);
+    }
+
+    .hero-progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.22);
+      z-index: 4;
+    }
+
+    .hero-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rosa), var(--amarelo), var(--menta));
+    }
+
+    @media (min-width: 860px) {
+      .hero-scrolly {
+        height: 320vh;
+      }
+
+      .hero-video {
+        object-position: 34% 8%;
+      }
+
+      .hero-overlay {
+        background: radial-gradient(
+          circle at 36% 42%,
+          rgba(28, 16, 42, 0.02) 0%,
+          rgba(28, 16, 42, 0.28) 78%
+        );
+      }
+
+      .hero-stage {
+        padding: 1.5rem clamp(1.5rem, 3vw, 3.2rem);
+      }
+
+      .hero-beat {
+        margin-inline: 0;
+        padding: 1.6rem 1.7rem;
+        max-width: 410px;
+      }
+
+      .hero-beat p {
+        font-size: 0.93rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero-beat[data-pos="right"] {
+        left: auto;
+        right: 0;
+        bottom: auto;
+        top: 52%;
+        transform: translate(34px, -50%);
+      }
+      .hero-beat[data-pos="right"].is-active {
+        transform: translate(0, -50%);
+      }
+
+      .hero-beat[data-pos="top"] {
+        left: auto;
+        right: 2%;
+        bottom: auto;
+        top: 4%;
+        transform: translate(0, -24px);
+      }
+      .hero-beat[data-pos="top"].is-active {
+        transform: translate(0, 0);
+      }
+
+      .hero-beat[data-pos="left"] {
+        left: 0;
+        right: auto;
+        bottom: auto;
+        top: 10%;
+        width: clamp(210px, 21vw, 265px);
+        max-width: 265px;
+        padding: 1.15rem 1.2rem;
+        transform: translate(-28px, 0);
+      }
+      .hero-beat[data-pos="left"] h2 {
+        font-size: 1.28rem;
+      }
+      .hero-beat[data-pos="left"] p {
+        font-size: 0.85rem;
+      }
+      .hero-beat[data-pos="left"].is-active {
+        transform: translate(0, 0);
+      }
+
+      .hero-beat[data-pos="right-final"] {
+        left: auto;
+        right: 0;
+        bottom: auto;
+        top: 52%;
+        transform: translate(34px, -50%);
+      }
+      .hero-beat[data-pos="right-final"].is-active {
+        transform: translate(0, -50%);
+      }
+
+      .btn-primary {
+        width: auto;
+        font-size: 0.95rem;
+        padding: 0.88rem 1.3rem;
+      }
+    }
+
+    /* ===== SEÇÕES PADRÃO (OTIMIZADAS PARA PAGESPEED) ===== */
+    section.band {
+      padding: clamp(3.2rem, 6.5vw, 5.2rem) 0;
+      position: relative;
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 560px;
+    }
+
+    section.band.band-steps,
+    section.band.band-notebook {
+      content-visibility: visible;
+      contain-intrinsic-size: auto;
+    }
+
+    .band-soft {
+      background: var(--creme-2);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 2.1rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-head p {
+      color: var(--texto-suave);
+      font-size: 0.98rem;
+    }
+
+    /* ===== SESSÃO 2: FLICK CARDS INTEGRADOS (BLINDADO) ===== */
+    .flick-stage {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      margin-top: 1rem;
+    }
+
+    .flick-card {
+      position: absolute;
+      width: min(85vw, 320px);
+      height: 410px;
+      border-radius: 26px;
+      padding: 1.4rem;
+      background: var(--branco);
+      border: 1px solid rgba(62, 32, 109, 0.12);
+      box-shadow: 0 16px 38px rgba(62, 32, 109, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: grab;
+      will-change: transform, opacity;
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.33, 1), opacity 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+
+    .flick-card:active {
+      cursor: grabbing;
+    }
+
+    .flick-card.is-dragging {
+      transition: none !important;
+    }
+
+    .flick-card[data-accent="rosa"]    { background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 46%, #FFF3F6 100%); border: 2.5px solid #F2C2CE; }
+    .flick-card[data-accent="amarelo"] { background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 46%, #FFF9E8 100%); border: 2.5px solid #F7DC88; }
+    .flick-card[data-accent="menta"]   { background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 46%, #EEFAF7 100%); border: 2.5px solid #8ED8CC; }
+    .flick-card[data-accent="azul"]    { background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 46%, #EFF7FE 100%); border: 2.5px solid #A4D4EE; }
+
+    .flick-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+    }
+
+    .flick-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--roxo);
+      background: rgba(62, 32, 109, 0.06);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .flick-num {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--lilas);
+    }
+
+    .flick-illustration {
+      width: 100%;
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.65rem;
+    }
+
+    .flick-illustration img {
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      filter: drop-shadow(0 8px 16px rgba(38, 18, 66, 0.07));
+    }
+
+    .flick-body {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .flick-body h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.45rem;
+      color: var(--roxo);
+    }
+
+    .flick-body p {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      line-height: 1.5;
+    }
+
+    .flick-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--lilas);
+      padding-top: 0.6rem;
+      border-top: 1px dashed rgba(62, 32, 109, 0.12);
+      margin-top: 0.5rem;
+    }
+
+    .flick-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      margin-top: 1.3rem;
+    }
+
+    .flick-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(62, 32, 109, 0.14);
+      background: var(--branco);
+      color: var(--roxo);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(38, 18, 66, 0.06);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .flick-btn:hover {
+      background: var(--roxo);
+      color: var(--branco);
+      transform: scale(0.95);
+    }
+
+    .flick-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .flick-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(62, 32, 109, 0.18);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .flick-dot.is-active {
+      width: 24px;
+      background: var(--roxo);
+    }
+
+    @media (min-width: 720px) {
+      .flick-stage { height: 460px; }
+      .flick-card { width: 335px; height: 430px; padding: 1.6rem; }
+      .flick-illustration { height: 160px; }
+      .flick-body h3 { font-size: 1.35rem; }
+      .flick-body p { font-size: 0.92rem; }
+    }
+
+    /* ===== SESSÃO 3: SWIPE ACTIONS (BLINDADO) ===== */
+    .swipe-list {
+      display: grid;
+      gap: 0.95rem;
+      max-width: 880px;
+    }
+
+    .swipe-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .swipe-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .swipe-underlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--roxo) 0%, var(--roxo-escuro) 100%);
+      color: var(--branco);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .swipe-underlay-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--amarelo);
+    }
+
+    .swipe-surface {
+      position: relative;
+      z-index: 2;
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-top: 4px solid var(--roxo);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      will-change: transform;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+
+    .swipe-surface:active {
+      cursor: grabbing;
+    }
+
+    .swipe-surface.is-dragging {
+      transition: none !important;
+    }
+
+    .swipe-item.c-rosa .swipe-surface    { border-top-color: var(--rosa); }
+    .swipe-item.c-amarelo .swipe-surface { border-top-color: var(--amarelo); }
+    .swipe-item.c-menta .swipe-surface   { border-top-color: var(--menta); }
+    .swipe-item.c-azul .swipe-surface    { border-top-color: var(--azul); }
+
+    .swipe-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .swipe-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .swipe-index {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--creme-2);
+      color: var(--roxo);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .swipe-head h3 {
+      font-size: clamp(1.12rem, 2.6vw, 1.32rem);
+      color: var(--roxo);
+    }
+
+    .swipe-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--lilas);
+      background: var(--creme-2);
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .swipe-item.is-open .swipe-cue {
+      background: var(--roxo);
+      color: var(--branco);
+    }
+
+    .swipe-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    .swipe-item.is-open .swipe-details {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .swipe-details-inner {
+      overflow: hidden;
+    }
+
+    .swipe-details-box {
+      padding-top: 1rem;
+      margin-top: 1rem;
+      border-top: 1px dashed rgba(62, 32, 109, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .swipe-details-box p {
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+    }
+
+    .swipe-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      background: var(--whats);
+      color: var(--branco);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(31, 157, 85, 0.24);
+    }
+
+    .swipe-cta:hover {
+      background: var(--whats-hover);
+      box-shadow: 0 4px 10px rgba(31, 157, 85, 0.22);
+    }
+
+    @media (min-width: 720px) {
+      .swipe-surface {
+        padding: 1.4rem 1.6rem;
+      }
+
+      .swipe-details-box {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .swipe-cta {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    /* ===== FAIXA LETREIRO CONTÍNUA (MARQUEE — BLINDADO) ===== */
+    .marquee-strip {
+      width: 100%;
+      overflow: hidden;
+      background: #FAF5EC;
+      border-top: 1px solid rgba(62, 32, 109, 0.12);
+      border-bottom: 1px solid rgba(62, 32, 109, 0.12);
+      padding: 0.95rem 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .marquee-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.75rem;
+      padding-right: 1.75rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--texto);
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--roxo);
+      flex-shrink: 0;
+    }
+
+    @keyframes marqueeScroll {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* ===== CITAÇÃO DE DESTAQUE ===== */
+    .quote-band {
+      background: var(--roxo);
+      color: var(--branco);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .quote-inner blockquote {
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(1.55rem, 4.2vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--amarelo);
+      margin-bottom: 1rem;
+    }
+
+    .quote-inner p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+      margin-inline: auto;
+    }
+
+    /* ===== SOBRE A VALÉRIA (BLINDADO) ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.85rem;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .about-grid {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 3rem;
+      }
+    }
+
+    .about-photo-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      border: 4px solid var(--branco);
+      aspect-ratio: 4 / 3;
+      background: var(--creme-2);
+    }
+
+    .about-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin: 1.4rem 0;
+    }
+
+    .stat-box {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 0.85rem 0.6rem;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--roxo);
+      font-size: 1rem;
+    }
+
+    .stat-box span {
+      font-size: 0.76rem;
+      color: var(--texto-suave);
+    }
+
+    /* ===== SESSÃO 6: COMO FUNCIONA — SCROLL PROGRESSIVO (BLINDADO) ===== */
+    .band-steps {
+      padding: 0;
+    }
+
+    .steps-scrolly {
+      position: relative;
+      padding: clamp(3.2rem, 6.5vw, 5.2rem) 0;
+    }
+
+    .steps-sticky {
+      width: 100%;
+    }
+
+    .steps-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.4rem;
+      max-width: 360px;
+    }
+
+    .steps-progress-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(62, 32, 109, 0.12);
+      overflow: hidden;
+    }
+
+    .steps-progress-fill {
+      height: 100%;
+      width: 33.3%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--roxo) 0%, var(--lilas) 60%, var(--menta) 100%);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .steps-progress-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--roxo);
+      white-space: nowrap;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+
+    .step-card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      box-shadow: var(--sombra);
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease;
+    }
+
+    .step-card.is-shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--roxo);
+      color: var(--amarelo);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.16rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .step-card p {
+      font-size: 0.94rem;
+      color: var(--texto-suave);
+    }
+
+    @media (min-width: 860px) {
+      .steps-scrolly {
+        height: 195vh;
+        padding: 0;
+      }
+
+      .steps-sticky {
+        position: sticky;
+        top: var(--header-h);
+        min-height: calc(100dvh - var(--header-h));
+        display: flex;
+        align-items: center;
+        padding: 2.5rem 0;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.35rem;
+      }
+    }
+
+    /* ===== SESSÃO 7: CADERNO INTERATIVO — PEEL DIAGONAL REALISTA DE PAPEL ===== */
+    .band-notebook {
+      background: linear-gradient(135deg, #FFF7E2 0%, #FCEBF0 100%);
+      border-top: 1px solid rgba(62, 32, 109, 0.08);
+      border-bottom: 1px solid rgba(62, 32, 109, 0.08);
+    }
+
+    .notebook-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .notebook-panel {
+        grid-template-columns: auto 1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .nb-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nb-book-wrap {
+      position: relative;
+      padding-left: 16px;
+      width: min(82vw, 305px);
+      aspect-ratio: 210 / 292;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    @media (min-width: 860px) {
+      .nb-book-wrap {
+        width: 332px;
+      }
+    }
+
+    /* Corpo físico do caderno */
+    .nb-stack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px 14px 14px 6px;
+      background: #FFFFFF;
+      box-shadow:
+        4px 4px 0 #F2ECF8,
+        8px 8px 0 #E4DAEE,
+        14px 22px 40px rgba(38, 18, 66, 0.18);
+      overflow: hidden;
+      border: 1px solid rgba(62, 32, 109, 0.12);
+    }
+
+    .nb-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    .nb-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Imagens de origem (carregamento + detecção automática de extensão) */
+    .nb-preload-imgs {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Argolas da espiral do caderno na lateral esquerda */
+    .nb-rings {
+      position: absolute;
+      left: 2px;
+      top: 14px;
+      bottom: 14px;
+      width: 26px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .nb-ring {
+      position: relative;
+      width: 26px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #6E4F9C 0%, #3E206D 55%, #261242 100%);
+      box-shadow: 0 2px 4px rgba(38, 18, 66, 0.28);
+    }
+
+    .nb-ring::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(62, 32, 109, 0.24);
+    }
+
+    .nb-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .nb-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(62, 32, 109, 0.18);
+      background: var(--branco);
+      color: var(--roxo);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(38, 18, 66, 0.08);
+      transition: transform 0.24s var(--ease-squish), background 0.2s ease, color 0.2s ease;
+    }
+
+    .nb-btn:hover {
+      background: var(--roxo);
+      color: var(--branco);
+      transform: scale(0.94);
+    }
+
+    .nb-status {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--roxo);
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .nb-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--lilas);
+      text-align: center;
+    }
+
+    .nb-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .nb-info h2 {
+      font-size: clamp(1.45rem, 3.4vw, 2.05rem);
+    }
+
+    .nb-info p {
+      color: var(--texto-suave);
+      font-size: 0.96rem;
+    }
+
+    .nb-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nb-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--roxo);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(62, 32, 109, 0.14);
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-top: 0.2rem;
+    }
+
+    .price-old {
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+      text-decoration: line-through;
+    }
+
+    .price-now {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--roxo);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--roxo);
+      color: var(--branco);
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 0.92rem 1.45rem;
+      border-radius: 14px;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(62, 32, 109, 0.22);
+    }
+
+    .btn-secondary:hover {
+      background: var(--roxo-escuro);
+      box-shadow: 0 5px 12px rgba(38, 18, 66, 0.24);
+    }
+
+    /* ===== DESTAQUES DO INSTAGRAM ===== */
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .insta-card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: var(--radius-md);
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: var(--sombra);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .insta-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--lilas);
+    }
+
+    .insta-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--lilas);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .insta-card h3 {
+      font-size: 1.05rem;
+    }
+
+    .insta-link {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--roxo);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* ===== FAQ ACORDEÃO NATIVO ===== */
+    .faq-list {
+      display: grid;
+      gap: 0.8rem;
+      max-width: 780px;
+    }
+
+    details.faq-item {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 1.05rem 1.25rem;
+      box-shadow: 0 6px 18px rgba(38, 18, 66, 0.04);
+    }
+
+    details.faq-item summary {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--roxo);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.35rem;
+      color: var(--lilas);
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 0.75rem;
+      font-size: 0.93rem;
+      color: var(--texto-suave);
+    }
+
+    /* ===== FECHO / CTA FINAL ===== */
+    .cta-final {
+      background: linear-gradient(135deg, var(--roxo) 0%, var(--roxo-escuro) 100%);
+      color: var(--branco);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.85rem, 5vw, 3.3rem);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-final h2 {
+      color: var(--branco);
+      font-size: clamp(1.55rem, 4vw, 2.3rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-final p {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 580px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.3rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--branco);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ===== RODAPÉ COM LOGO VERTICAL E PADRÃO INCLINADO DISCRETO (BLINDADO) ===== */
+    footer {
+      position: relative;
+      overflow: hidden;
+      background: var(--branco);
+      padding: 3.4rem 0 5.4rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--texto-suave);
+      border-top: 1px solid var(--borda);
+    }
+
+    footer::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      bottom: -106px;
+      width: 220px;
+      height: 150px;
+      background-image: url("assets/padrao.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      transform: rotate(-20deg);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @media (min-width: 780px) {
+      footer::after {
+        right: -65px;
+        bottom: -135px;
+        width: 320px;
+        height: 200px;
+        transform: rotate(-20deg);
+        opacity: 0.42;
+      }
+    }
+
+    footer .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-logo {
+      width: clamp(132px, 34vw, 172px);
+      height: auto;
+      margin: 0 auto 1.35rem;
+      object-fit: contain;
+      filter: contrast(1.08) saturate(1.12);
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem 1.3rem;
+      margin-bottom: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* ===== BOTÃO FLUTUANTE WHATSAPP ===== */
+    .whats-float {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 45;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--whats);
+      color: var(--branco);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(31, 157, 85, 0.38);
+    }
+
+    .whats-float:hover {
+      background: var(--whats-hover);
+      transform: scale(0.93);
+      box-shadow: 0 6px 14px rgba(31, 157, 85, 0.30);
+    }
+
+    .whats-float:active {
+      transform: scale(0.88);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-scrolly { height: auto; }
+      .hero-sticky { position: relative; top: 0; height: auto; min-height: 85dvh; }
+      .hero-beat { position: relative; opacity: 1; transform: none; pointer-events: auto; margin-bottom: 1rem; }
+      .hero-beat:not([data-beat="0"]) { display: none; }
+      .swipe-item { opacity: 1; transform: none; }
+      .marquee-track { animation: none; }
+      .steps-scrolly { height: auto; padding: 3.2rem 0; }
+      .steps-sticky { position: relative; top: 0; min-height: auto; padding: 0; }
+      .step-card { opacity: 1; transform: none; pointer-events: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand-logo" aria-label="Valéria Lampes — Início">
+        <img src="assets/logo-horizontal.png" alt="Valéria Lampes — Psicopedagoga" width="200" height="50" fetchpriority="high" />
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#como-ajuda">Como ajudo</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#material">Apostila</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="btn-header"
+         href="https://wa.me/5522996139293?text=Ol%C3%A1%2C%20Val%C3%A9ria!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
+         target="_blank" rel="noopener noreferrer">
+        Agendar avaliação
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO COM VÍDEO SCROLLYTELLING (BLINDADO) -->
+    <section class="hero-scrolly" id="inicio" aria-label="Apresentação Valéria Lampes">
+      <div class="hero-sticky">
+        <video
+          id="heroVideo"
+          class="hero-video"
+          muted
+          playsinline
+          preload="auto"
+          poster="assets/hero-poster.jpg"
+          aria-hidden="true">
+          <source src="assets/hero-valeria.mp4" type="video/mp4" />
+        </video>
+
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <div class="hero-stage">
+          <div class="hero-beats-wrap">
+            <!-- Momento 0 (0%–35%): Olha para frente / DIREITA -->
+            <div class="hero-beat is-active" data-beat="0" data-pos="right">
+              <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Psicopedagogia • Cabo Frio (RJ)</span>
+              <h1>Desenvolvimento infantil com acolhimento e propósito</h1>
+              <p>Para famílias que querem entender como ajudar a criança a aprender, se comunicar e se desenvolver no ritmo dela.</p>
+              <a class="btn-primary"
+                 href="https://wa.me/5522996139293?text=Ol%C3%A1%2C%20Val%C3%A9ria!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
+                 target="_blank" rel="noopener noreferrer">
+                Agendar avaliação no WhatsApp
+              </a>
+              <div class="hero-scroll-hint">
+                <span>Role devagar para acompanhar</span>
+                <span>↓</span>
+              </div>
+            </div>
+
+            <!-- Momento 1 (35%–62%): Olha para CIMA -->
+            <div class="hero-beat" data-beat="1" data-pos="top">
+              <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Olhar atento</span>
+              <h2>Cada criança tem um jeito único de aprender</h2>
+              <p>Estimulação cognitiva com jogos e atividades para linguagem, comunicação não verbal, atenção, memória e alfabetização.</p>
+            </div>
+
+            <!-- Momento 2 (62%–82%): Olha para a ESQUERDA -->
+            <div class="hero-beat" data-beat="2" data-pos="left">
+              <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Atuação integrada</span>
+              <h2>Clínica, escola (AEE) e domicílio</h2>
+              <p>Vivência de mãe atípica e prática psicopedagógica para crianças, adolescentes e famílias.</p>
+            </div>
+
+            <!-- Momento 3 (82%–100%): Volta para a CÂMERA -->
+            <div class="hero-beat" data-beat="3" data-pos="right-final">
+              <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Primeiro passo</span>
+              <h2>Vamos conversar sobre o seu filho?</h2>
+              <p>Atendimento de segunda a sexta, das 09h às 18h, em Cabo Frio (RJ).</p>
+              <a class="btn-primary"
+                 href="https://wa.me/5522996139293?text=Ol%C3%A1%2C%20Val%C3%A9ria!%20Gostaria%20de%20saber%20mais%20sobre%20os%20atendimentos."
+                 target="_blank" rel="noopener noreferrer">
+                Falar com a Valéria no WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-progress-track" aria-hidden="true">
+          <div class="hero-progress-bar" id="heroProgressBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PARA QUEM É — FLICK CARDS (BLINDADO) -->
+    <section class="band" id="para-quem">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Para quem é</span>
+          <h2>Quando buscar o apoio psicopedagógico?</h2>
+          <p>Arraste ou clique nos cards abaixo para ver como a avaliação ajuda a identificar potencialidades e caminhos práticos.</p>
+        </div>
+
+        <div class="flick-stage" id="flickStage" aria-roledescription="carrossel" aria-label="Para quem é o atendimento psicopedagógico">
+          <!-- Card 1: Comunicação e linguagem -->
+          <article class="flick-card" data-accent="rosa">
+            <div class="flick-top">
+              <span class="flick-badge">Apoio na fala</span>
+              <span class="flick-num">01 / 04</span>
+            </div>
+            <div class="flick-illustration">
+              <img src="assets/carta1.png" alt="Ilustração de criança sorridente com balões de conversa representando comunicação e linguagem" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
+            </div>
+            <div class="flick-body">
+              <h3>Comunicação e linguagem</h3>
+              <p>Apoio sensível para crianças não verbais ou com dificuldades para se expressar, compreender e interagir no dia a dia.</p>
+            </div>
+            <div class="flick-foot">
+              <span>Deslize para o próximo</span>
+              <span>→</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Atenção e memória -->
+          <article class="flick-card" data-accent="amarelo">
+            <div class="flick-top">
+              <span class="flick-badge">Foco e Raciocínio</span>
+              <span class="flick-num">02 / 04</span>
+            </div>
+            <div class="flick-illustration">
+              <img src="assets/carta2.png" alt="Ilustração de criança concentrada com jogos de memória e encaixe" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
+            </div>
+            <div class="flick-body">
+              <h3>Atenção e memória</h3>
+              <p>Estimulação cognitiva lúdica com jogos e atividades práticas que fortalecem o foco, o raciocínio e a autonomia.</p>
+            </div>
+            <div class="flick-foot">
+              <span>Deslize para o próximo</span>
+              <span>→</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Leitura, escrita e alfabetização -->
+          <article class="flick-card" data-accent="menta">
+            <div class="flick-top">
+              <span class="flick-badge">Aprendizado</span>
+              <span class="flick-num">03 / 04</span>
+            </div>
+            <div class="flick-illustration">
+              <img src="assets/carta3.png" alt="Ilustração de menina escrevendo em caderno com lápis e letras" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
+            </div>
+            <div class="flick-body">
+              <h3>Leitura e escrita</h3>
+              <p>Acompanhamento respeitoso do ritmo de aprendizagem para superar bloqueios escolares com leveza e segurança.</p>
+            </div>
+            <div class="flick-foot">
+              <span>Deslize para o próximo</span>
+              <span>→</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Inclusão e apoio à família -->
+          <article class="flick-card" data-accent="azul">
+            <div class="flick-top">
+              <span class="flick-badge">Família e Escola</span>
+              <span class="flick-num">04 / 04</span>
+            </div>
+            <div class="flick-illustration">
+              <img src="assets/carta4.png" alt="Ilustração de mãe acolhendo a criança com coração de quebra-cabeça" width="150" height="150" loading="lazy" decoding="async" draggable="false" />
+            </div>
+            <div class="flick-body">
+              <h3>Inclusão e apoio familiar</h3>
+              <p>Orientação próxima aos responsáveis e diálogo com a escola para que o desenvolvimento continue em todos os ambientes.</p>
+            </div>
+            <div class="flick-foot">
+              <span>Voltar ao primeiro</span>
+              <span>↻</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="flick-controls">
+          <button type="button" class="flick-btn" id="flickPrev" aria-label="Card anterior">‹</button>
+          <div class="flick-dots" id="flickDots" aria-label="Indicador de cards"></div>
+          <button type="button" class="flick-btn" id="flickNext" aria-label="Próximo card">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMO ELA AJUDA — SWIPE ACTIONS (BLINDADO) -->
+    <section class="band band-soft" id="como-ajuda">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Como ela ajuda</span>
+          <h2>Um olhar atento para cada criança</h2>
+          <p>Deslize ou toque em cada atendimento abaixo para ver como funciona e falar com a Valéria.</p>
+        </div>
+
+        <div class="swipe-list" id="swipeList">
+          <!-- Item 1 -->
+          <article class="swipe-item c-rosa" style="transition-delay: 0ms;">
+            <div class="swipe-underlay" aria-hidden="true">
+              <span>Solte para ver detalhes</span>
+              <span class="swipe-underlay-action">Abrir ação →</span>
+            </div>
+            <div class="swipe-surface" role="button" tabindex="0" aria-expanded="false">
+              <div class="swipe-head">
+                <div class="swipe-title-wrap">
+                  <span class="swipe-index">01</span>
+                  <h3>Avaliação psicopedagógica</h3>
+                </div>
+                <span class="swipe-cue" data-cue>← Deslize</span>
+              </div>
+              <div class="swipe-details">
+                <div class="swipe-details-inner">
+                  <div class="swipe-details-box">
+                    <p>Entender como a criança aprende, quais são suas potencialidades e exatamente onde ela precisa de apoio.</p>
+                    <a class="swipe-cta"
+                       href="https://wa.me/5522996139293?text=Ol%C3%A1%2C%20Val%C3%A9ria!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Avalia%C3%A7%C3%A3o%20Psicopedag%C3%B3gica."
+                       target="_blank" rel="noopener noreferrer">
+                      Agendar avaliação →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="swipe-item c-amarelo" style="transition-delay: 140ms;">
+            <div class="swipe-underlay" aria-hidden="true">
+              <span>Solte para ver detalhes</span>
+              <span class="swipe-underlay-action">Abrir ação →</span>
+            </div>
+            <div class="swipe-surface" role="button" tabindex="0" aria-expanded="false">
+              <div class="swipe-head">
+                <div class="swipe-title-wrap">
+                  <span class="swipe-index">02</span>
+                  <h3>Atendimento especializado</h3>
+                </div>
+                <span class="swipe-cue" data-cue>← Deslize</span>
+              </div>
+              <div class="swipe-details">
+                <div class="swipe-details-inner">
+                  <div class="swipe-details-box">
+                    <p>Intervenções com jogos e atividades práticas que estimulam linguagem, memória, atenção, escrita e alfabetização.</p>
+                    <a class="swipe-cta"
+                       href="https://wa.me/5522996139293?text=Ol%C3%A1%2C%20Val%C3%A9ria!%20Gostaria%20de%20saber%20mais%20sobre%20o%20Atendimento%20Especializado."
+                       target="_blank" rel="noopener noreferrer">
+                      Consultar horários →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="swipe-item c-menta" style="transition-delay: 280ms;">
+            <div class="swipe-underlay" aria-hidden="true">
+              <span>Solte para ver detalhes</span>
+              <span class="swipe-underlay-action">Abrir ação →</span>
+            </div>
+            <div class="swipe-surface" role="button" tabindex="0" aria-expanded="false">
+              <div class="swipe-head">
+                <div class="swipe-title-wrap">
+                  <span class="swipe-index">03</span>
+                  <h3>Atendimento domiciliar</h3>
+                </div>
+                <span class="swipe-cue" data-cue>← Deslize</span>
+              </div>
+              <div class="swipe-details">
+                <div class="swipe-details-inner">
+                  <div class="swipe-details-box">
+                    <p>Acompanhamento no ambiente acolhedor da família, com escuta ativa e orientação prática aos responsáveis.</p>
+                    <a class="swipe-cta"
+                       href="https://wa.me/5522996139293?text=Ol%C3%A1%2C%20Val%C3%A9ria!%20Gostaria%20de%20saber%20sobre%20o%20Atendimento%20Domiciliar%20em%20Cabo%20Frio."
+                       target="_blank" rel="noopener noreferrer">
+                      Verificar meu bairro →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article class="swipe-item c-azul" style="transition-delay: 420ms;">
+            <div class="swipe-underlay" aria-hidden="true">
+              <span>Solte para ver detalhes</span>
+              <span class="swipe-underlay-action">Abrir ação →</span>
+            </div>
+            <div class="swipe-surface" role="button" tabindex="0" aria-expanded="false">
+              <div class="swipe-head">
+                <div class="swipe-title-wrap">
+                  <span class="swipe-index">04</span>
+                  <h3>Apoio na escola (AEE)</h3>
+                </div>
+                <span class="swipe-cue" data-cue>← Deslize</span>
+              </div>
+              <div class="swipe-details">
+                <div class="swipe-details-inner">
+                  <div class="swipe-details-box">
+                    <p>Experiência como professora do Atendimento Educacional Especializado (AEE) com foco real na inclusão.</p>
+                    <a class="swipe-cta"
+                       href="https://wa.me/5522996139293?text=Ol%C3%A1%2C%20Val%C3%A9ria!%20Gostaria%20de%20conversar%20sobre%20o%20Apoio%20na%20Escola%20(AEE)."
+                       target="_blank" rel="noopener noreferrer">
+                      Falar sobre apoio escolar →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA LETREIRO CONTÍNUA (TEMAS TRABALHADOS — BLINDADO) -->
+    <div class="marquee-strip" aria-label="Temas trabalhados na psicopedagogia">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Comunicação não verbal</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Inclusão escolar</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Estimulação cognitiva</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Linguagem</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Memória e atenção</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Escrita e alfabetização</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Motricidade fina</span>
+          <span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span>Orientação às famílias</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item"><span class="marquee-dot"></span>Comunicação não verbal</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Inclusão escolar</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Estimulação cognitiva</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Linguagem</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Memória e atenção</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Escrita e alfabetização</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Motricidade fina</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Orientação às famílias</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. CITAÇÃO DE DESTAQUE -->
+    <section class="band quote-band" aria-label="Propósito do trabalho">
+      <div class="container quote-inner">
+        <blockquote>“Criança não verbal tem muito a dizer.”</blockquote>
+        <p>Comunicação, inclusão e respeito ao tempo de cada criança fazem parte do trabalho da Valéria todos os dias.</p>
+      </div>
+    </section>
+
+    <!-- 5. SOBRE A VALÉRIA (BLINDADO) -->
+    <section class="band" id="sobre">
+      <div class="container about-grid">
+        <div class="about-photo-frame">
+          <img
+            id="sobreValeriaImg"
+            class="auto-ext-img"
+            src="assets/sobre-valeria.webp"
+            data-base="assets/sobre-valeria"
+            data-fallback="assets/hero-poster.jpg"
+            alt="Valéria Lampes — Psicopedagoga em seu consultório"
+            loading="lazy"
+            decoding="async"
+            width="800"
+            height="600" />
+        </div>
+        <div>
+          <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Sobre a Valéria</span>
+          <h2 style="font-size: clamp(1.6rem, 3.6vw, 2.25rem); margin-bottom: 0.9rem;">Vivência de mãe atípica e prática psicopedagógica</h2>
+          <p style="color: var(--texto-suave); margin-bottom: 0.9rem;">
+            Mãe atípica e psicopedagoga em Cabo Frio (RJ), a Valéria une sensibilidade, escuta e técnica no atendimento de crianças, adolescentes e famílias.
+          </p>
+          <p style="color: var(--texto-suave);">
+            Atua na clínica, nas escolas como professora do AEE e em atendimentos domiciliares — sempre com atividades lúdicas e um caminho construído junto com a família.
+          </p>
+
+          <div class="about-highlights">
+            <div class="stat-box">
+              <strong>Clínica</strong>
+              <span>Atendimento individual</span>
+            </div>
+            <div class="stat-box">
+              <strong>Escola (AEE)</strong>
+              <span>Vivência em inclusão</span>
+            </div>
+            <div class="stat-box">
+              <strong>Domiciliar</strong>
+              <span>Cuidado no lar</span>
+            </div>
+          </div>
+
+          <a class="btn-primary"
+             href="https://wa.me/5522996139293?text=Ol%C3%A1%2C%20Val%C3%A9ria!%20Quero%20conversar%20sobre%20o%20atendimento%20para%20o%20meu%20filho."
+             target="_blank" rel="noopener noreferrer">
+            Conversar com a Valéria no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COMO FUNCIONA — SCROLL PROGRESSIVO (BLINDADO) -->
+    <section class="band band-soft band-steps" id="como-funciona">
+      <div class="steps-scrolly" id="stepsScrolly">
+        <div class="steps-sticky">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Como funciona</span>
+              <h2>Um caminho simples, claro e acolhedor</h2>
+              <p>Do primeiro contato ao acompanhamento contínuo, você entende cada etapa com tranquilidade.</p>
+            </div>
+
+            <div class="steps-progress-wrap" aria-hidden="true">
+              <div class="steps-progress-track">
+                <div class="steps-progress-fill" id="stepsProgressFill"></div>
+              </div>
+              <span class="steps-progress-label" id="stepsProgressLabel">Etapa 1 de 3</span>
+            </div>
+
+            <div class="steps-grid" id="stepsGrid">
+              <article class="step-card is-shown" data-step="1">
+                <div class="step-num">1</div>
+                <h3>Primeiro contato</h3>
+                <p>Você chama no WhatsApp e conta um pouco do que está percebendo no dia a dia ou na escola.</p>
+              </article>
+              <article class="step-card" data-step="2">
+                <div class="step-num">2</div>
+                <h3>Avaliação</h3>
+                <p>A Valéria avalia a criança de forma acolhedora e conversa abertamente com a família.</p>
+              </article>
+              <article class="step-card" data-step="3">
+                <div class="step-num">3</div>
+                <h3>Plano de atendimento</h3>
+                <p>Um caminho pensado sob medida para aquela criança, com acompanhamento e orientação familiar.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MATERIAL DIGITAL — CADERNO INTERATIVO COM PEEL DIAGONAL REALISTA -->
+    <section class="band band-notebook" id="material">
+      <div class="container">
+        <div class="notebook-panel">
+          <!-- Caderno interativo com dobra diagonal realista -->
+          <div class="nb-showcase">
+            <div class="nb-book-wrap" id="nbBook" aria-label="Prévia interativa da Apostila de Motricidade Fina">
+              <div class="nb-rings" aria-hidden="true">
+                <span class="nb-ring"></span>
+                <span class="nb-ring"></span>
+                <span class="nb-ring"></span>
+                <span class="nb-ring"></span>
+                <span class="nb-ring"></span>
+                <span class="nb-ring"></span>
+                <span class="nb-ring"></span>
+                <span class="nb-ring"></span>
+                <span class="nb-ring"></span>
+                <span class="nb-ring"></span>
+              </div>
+
+              <div class="nb-stack">
+                <canvas class="nb-canvas" id="nbCanvas" aria-label="Folheie as 5 páginas da apostila arrastando o canto inferior direito"></canvas>
+              </div>
+
+              <!-- Imagens-fonte (5 páginas com detecção automática de extensão) -->
+              <div class="nb-preload-imgs" aria-hidden="true">
+                <img class="auto-ext-img nb-src-img" src="assets/apostila1.webp" data-base="assets/apostila1" alt="Apostila Motricidade Fina — Página 1 (Capa)" decoding="async" />
+                <img class="auto-ext-img nb-src-img" src="assets/apostila2.webp" data-base="assets/apostila2" alt="Apostila Motricidade Fina — Página 2 (Apresentação)" decoding="async" />
+                <img class="auto-ext-img nb-src-img" src="assets/apostila3.webp" data-base="assets/apostila3" alt="Apostila Motricidade Fina — Página 3 (Siga o caminho das cores)" decoding="async" />
+                <img class="auto-ext-img nb-src-img" src="assets/apostila4.webp" data-base="assets/apostila4" alt="Apostila Motricidade Fina — Página 4 (Leve os pássaros para seus ninhos)" decoding="async" />
+                <img class="auto-ext-img nb-src-img" src="assets/apostila5.webp" data-base="assets/apostila5" alt="Apostila Motricidade Fina — Página 5 (Traçados marinhos)" decoding="async" />
+              </div>
+            </div>
+
+            <div class="nb-controls">
+              <button type="button" class="nb-btn" id="nbPrev" aria-label="Página anterior">‹</button>
+              <span class="nb-status" id="nbStatus">Página 1 / 5</span>
+              <button type="button" class="nb-btn" id="nbNext" aria-label="Próxima página">›</button>
+            </div>
+            <span class="nb-hint">Puxe a pontinha dobrada ou arraste a folha para folhear</span>
+          </div>
+
+          <!-- Informações + CTA da Apostila -->
+          <div class="nb-info">
+            <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Material complementar</span>
+            <h2>Apostila: Pequenas mãos, grandes conquistas</h2>
+            <p>
+              Folheie o caderno ao lado para conhecer o capricho das atividades. São <strong>30 propostas elaboradas</strong> para estimular a motricidade fina, o controle dos movimentos das mãos e dedos, a concentração e o preparo para a escrita na primeira infância.
+            </p>
+            <div class="nb-tags">
+              <span class="nb-tag">30 atividades em PDF</span>
+              <span class="nb-tag">Grafomotricidade</span>
+              <span class="nb-tag">Coordenação visomotora</span>
+              <span class="nb-tag">Famílias e educadores</span>
+            </div>
+            <div class="price-row">
+              <span class="price-old">R$ 18,00</span>
+              <span class="price-now">R$ 8,00</span>
+            </div>
+            <a class="btn-secondary"
+               href="https://wa.me/p/25309877181935634/5522996139293"
+               target="_blank" rel="noopener noreferrer">
+              Quero a apostila no WhatsApp →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. DESTAQUES DO INSTAGRAM (LEVE PARA PAGESPEED) -->
+    <section class="band band-soft" id="instagram">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> @psicopedagoga_valeria_lampes</span>
+          <h2>O trabalho na prática no Instagram</h2>
+          <p>Mais de 730 publicações compartilhando jogos, atividades lúdicas e acolhimento real às famílias.</p>
+        </div>
+
+        <div class="insta-grid">
+          <a class="insta-card" href="https://www.instagram.com/p/DhOhBldRVhx/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="insta-tag">Comunicação & Inclusão</span>
+              <h3>Criança não verbal tem muito a dizer</h3>
+            </div>
+            <span class="insta-link">Ver post no Instagram →</span>
+          </a>
+
+          <a class="insta-card" href="https://www.instagram.com/reel/DgF8dY4RDx1/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="insta-tag">Estimulação Cognitiva</span>
+              <h3>Jogo de roleta de letras na prática</h3>
+            </div>
+            <span class="insta-link">Assistir Reel →</span>
+          </a>
+
+          <a class="insta-card" href="https://www.instagram.com/p/DhQXEMMRFRO/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span class="insta-tag">Clínica, AEE e Domiciliar</span>
+              <h3>Gratidão às famílias acompanhadas</h3>
+            </div>
+            <span class="insta-link">Ver post no Instagram →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PERGUNTAS FREQUENTES -->
+    <section class="band" id="duvidas">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow"><img src="assets/flor.png" alt="" class="eyebrow-icon" width="17" height="17" aria-hidden="true" /> Dúvidas frequentes</span>
+          <h2>Informações para decidir com calma</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Onde a Valéria atende?</summary>
+            <p>Os atendimentos acontecem em Cabo Frio (RJ), na clínica, em escolas (AEE) e em formato domiciliar. Chame no WhatsApp para confirmar disponibilidade para o seu bairro.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Qual é o horário de atendimento?</summary>
+            <p>De segunda a sexta-feira, das 09h às 18h (sábados e domingos fechada).</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Quais idades são atendidas e há opção online?</summary>
+            <p>A Valéria acompanha crianças, adolescentes e orienta famílias. Para confirmar a faixa etária exata e a disponibilidade de atendimento ou orientação online, basta enviar uma mensagem no WhatsApp.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Como faço para agendar a avaliação psicopedagógica?</summary>
+            <p>Basta clicar em qualquer botão de WhatsApp desta página para falar diretamente com a Valéria pelo número (22) 99613-9293.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FECHO / CTA FINAL -->
+    <section class="band" style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-final">
+          <h2>Vamos conversar sobre o desenvolvimento do seu filho?</h2>
+          <p>Dê o primeiro passo com acolhimento. Clique abaixo para falar direto com a Valéria Lampes no WhatsApp.</p>
+          <div class="cta-actions">
+            <a class="btn-primary"
+               href="https://wa.me/5522996139293?text=Ol%C3%A1%2C%20Val%C3%A9ria!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
+               target="_blank" rel="noopener noreferrer">
+              Agendar avaliação no WhatsApp
+            </a>
+            <a class="btn-outline-light"
+               href="https://www.instagram.com/psicopedagoga_valeria_lampes/"
+               target="_blank" rel="noopener noreferrer">
+              Seguir @psicopedagoga_valeria_lampes
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ COM LOGO VERTICAL E PADRÃO INCLINADO DISCRETO (BLINDADO) -->
+  <footer>
+    <div class="container">
+      <img
+        src="assets/logo-vertical.png"
+        alt="Valéria Lampes — Psicopedagoga"
+        class="footer-logo"
+        width="172"
+        height="135"
+        loading="lazy"
+        decoding="async" />
+      <div class="footer-meta">
+        <span>Valéria Lampes • Psicopedagoga em Cabo Frio (RJ)</span>
+        <span>Seg a Sex, 09h às 18h</span>
+        <span>WhatsApp: (22) 99613-9293</span>
+      </div>
+      <p>Página desenvolvida por <strong>Cris Pop Arte</strong></p>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a class="whats-float"
+     href="https://wa.me/5522996139293?text=Ol%C3%A1%2C%20Val%C3%A9ria!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Falar com Valéria Lampes no WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.95L0 24l6.3-1.65a11.86 11.86 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.9 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+  </a>
+
+  <script>
+    /* ===== 0. DETECTOR AUTOMÁTICO DE EXTENSÃO (SOBRE-VALERIA + APOSTILA 1..5) ===== */
+    (function () {
+      const imgs = document.querySelectorAll('.auto-ext-img');
+      imgs.forEach((img) => {
+        const base = img.dataset.base;
+        if (!base) return;
+        const fallback = img.dataset.fallback || '';
+        const candidates = [
+          base + '.webp',
+          base + '.png',
+          base + '.jpg',
+          base + '.jpeg',
+          base + '.WEBP',
+          base + '.PNG',
+          base + '.JPG',
+          base + '.JPEG'
+        ];
+        if (fallback) candidates.push(fallback);
+
+        let idx = 0;
+        function tryNext() {
+          idx += 1;
+          if (idx < candidates.length) {
+            img.src = candidates[idx];
+          } else {
+            img.removeEventListener('error', tryNext);
+          }
+        }
+
+        img.addEventListener('error', tryNext);
+        if (img.complete && img.naturalWidth === 0) {
+          tryNext();
+        }
+      });
+    })();
+
+    /* ===== 1. HERO SCROLLYTELLING (BLINDADO) ===== */
+    (function () {
+      const topbar = document.getElementById('topbar');
+      const heroSection = document.getElementById('inicio');
+      const video = document.getElementById('heroVideo');
+      const progressBar = document.getElementById('heroProgressBar');
+      const beats = Array.from(document.querySelectorAll('.hero-beat'));
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let duration = 0;
+      let iosUnlocked = false;
+
+      function unlockIOS() {
+        if (iosUnlocked || !video) return;
+        iosUnlocked = true;
+        const p = video.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => { video.pause(); }).catch(() => {});
+        }
+      }
+      window.addEventListener('touchstart', unlockIOS, { passive: true, once: true });
+
+      function paintFirstFrame() {
+        duration = video.duration || 0;
+        if (duration > 0 && video.currentTime === 0) {
+          try { video.currentTime = 0.01; } catch (e) {}
+        }
+      }
+
+      video.addEventListener('loadedmetadata', paintFirstFrame);
+      video.addEventListener('loadeddata', paintFirstFrame);
+      if (video.readyState >= 1) paintFirstFrame();
+
+      function updateBeats(progress) {
+        let activeIdx = 0;
+        if (progress >= 0.82) activeIdx = 3;
+        else if (progress >= 0.62) activeIdx = 2;
+        else if (progress >= 0.35) activeIdx = 1;
+
+        beats.forEach((el, idx) => {
+          el.classList.toggle('is-active', idx === activeIdx);
+        });
+      }
+
+      function onScroll() {
+        topbar.classList.toggle('scrolled', window.scrollY > 16);
+        if (prefersReduced) return;
+
+        const rect = heroSection.getBoundingClientRect();
+        const headerH = topbar.offsetHeight || 64;
+        const scrollable = heroSection.offsetHeight - (window.innerHeight - headerH);
+        if (scrollable <= 0) return;
+
+        const raw = (headerH - rect.top) / scrollable;
+        targetProgress = Math.max(0, Math.min(1, raw));
+      }
+
+      function tick() {
+        if (!prefersReduced) {
+          currentProgress += (targetProgress - currentProgress) * 0.16;
+          progressBar.style.width = (currentProgress * 100).toFixed(1) + '%';
+          updateBeats(currentProgress);
+
+          if (duration > 0 && video.readyState >= 2) {
+            const targetTime = Math.max(0.01, currentProgress * Math.max(0.01, duration - 0.08));
+            if (!video.seeking && Math.abs(video.currentTime - targetTime) > 0.02) {
+              try {
+                video.currentTime = targetTime;
+              } catch (e) {}
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      onScroll();
+      requestAnimationFrame(tick);
+    })();
+
+    /* ===== 2. FLICK CARDS INTERATIVO (SESSÃO 2 — BLINDADO) ===== */
+    (function () {
+      const stage = document.getElementById('flickStage');
+      const cards = Array.from(stage.querySelectorAll('.flick-card'));
+      const dotsWrap = document.getElementById('flickDots');
+      const prevBtn = document.getElementById('flickPrev');
+      const nextBtn = document.getElementById('flickNext');
+      const total = cards.length;
+      let active = 0;
+
+      const dots = cards.map((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'flick-dot';
+        b.setAttribute('aria-label', 'Ir para card ' + (i + 1));
+        b.addEventListener('click', () => { active = i; layout(); });
+        dotsWrap.appendChild(b);
+        return b;
+      });
+
+      function relOffset(index) {
+        let d = (index - active + total) % total;
+        if (d > total / 2) d -= total;
+        return d;
+      }
+
+      function layout(dragX = 0) {
+        const isMobile = window.innerWidth < 600;
+        const spreadX = isMobile ? 52 : 115;
+
+        cards.forEach((card, i) => {
+          const offset = relOffset(i);
+
+          if (offset === 0) {
+            const rot = dragX * 0.06;
+            const y = Math.abs(dragX) * 0.04;
+            card.style.transform = `translate3d(${dragX}px, ${y}px, 0) rotate(${rot}deg) scale(1)`;
+            card.style.zIndex = 20;
+            card.style.opacity = 1;
+            card.style.pointerEvents = 'auto';
+          } else if (offset === 1) {
+            card.style.transform = `translate3d(${spreadX}px, 12px, 0) rotate(7deg) scale(0.9)`;
+            card.style.zIndex = 12;
+            card.style.opacity = 0.88;
+            card.style.pointerEvents = 'auto';
+          } else if (offset === -1) {
+            card.style.transform = `translate3d(${-spreadX}px, 12px, 0) rotate(-7deg) scale(0.9)`;
+            card.style.zIndex = 12;
+            card.style.opacity = 0.88;
+            card.style.pointerEvents = 'auto';
+          } else {
+            card.style.transform = `translate3d(0px, 22px, 0) rotate(0deg) scale(0.82)`;
+            card.style.zIndex = 4;
+            card.style.opacity = 0.55;
+            card.style.pointerEvents = 'none';
+          }
+        });
+
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === active));
+      }
+
+      function go(step) {
+        active = (active + step + total) % total;
+        layout();
+      }
+
+      prevBtn.addEventListener('click', () => go(-1));
+      nextBtn.addEventListener('click', () => go(1));
+
+      cards.forEach((card, i) => {
+        card.addEventListener('click', () => {
+          const offset = relOffset(i);
+          if (offset !== 0 && !wasDragged) {
+            active = i;
+            layout();
+          }
+        });
+      });
+
+      let startX = 0;
+      let currentX = 0;
+      let dragging = false;
+      let wasDragged = false;
+
+      stage.addEventListener('pointerdown', (e) => {
+        const front = cards[active];
+        if (!front.contains(e.target)) return;
+        dragging = true;
+        wasDragged = false;
+        startX = e.clientX;
+        currentX = 0;
+        front.classList.add('is-dragging');
+        stage.setPointerCapture(e.pointerId);
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        currentX = e.clientX - startX;
+        if (Math.abs(currentX) > 6) wasDragged = true;
+        layout(currentX);
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        cards[active].classList.remove('is-dragging');
+        if (currentX < -65) go(1);
+        else if (currentX > 65) go(-1);
+        else layout(0);
+      }
+
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+      window.addEventListener('resize', () => layout(), { passive: true });
+
+      layout();
+    })();
+
+    /* ===== 3. SWIPE ACTIONS + REVEAL UM POR VEZ (SESSÃO 3 — BLINDADO) ===== */
+    (function () {
+      const list = document.getElementById('swipeList');
+      if (!list) return;
+      const items = Array.from(list.querySelectorAll('.swipe-item'));
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              items.forEach((item) => item.classList.add('is-visible'));
+              io.disconnect();
+            }
+          });
+        }, { threshold: 0.15 });
+        io.observe(list);
+      } else {
+        items.forEach((item) => item.classList.add('is-visible'));
+      }
+
+      function setOpen(targetItem, open) {
+        items.forEach((item) => {
+          const isTarget = item === targetItem && open;
+          item.classList.toggle('is-open', isTarget);
+          const surface = item.querySelector('.swipe-surface');
+          const cue = item.querySelector('[data-cue]');
+          if (surface) surface.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+          if (cue) cue.textContent = isTarget ? 'Recolher ×' : '← Deslize';
+        });
+      }
+
+      items.forEach((item) => {
+        const surface = item.querySelector('.swipe-surface');
+        let startX = 0;
+        let dx = 0;
+        let dragging = false;
+        let moved = false;
+
+        surface.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('a')) return;
+          dragging = true;
+          moved = false;
+          startX = e.clientX;
+          dx = 0;
+          surface.classList.add('is-dragging');
+          surface.setPointerCapture(e.pointerId);
+        });
+
+        surface.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          dx = e.clientX - startX;
+          if (Math.abs(dx) > 6) moved = true;
+          const clamped = Math.max(-135, Math.min(48, dx));
+          surface.style.transform = `translate3d(${clamped}px, 0, 0)`;
+        });
+
+        function finishDrag() {
+          if (!dragging) return;
+          dragging = false;
+          surface.classList.remove('is-dragging');
+          surface.style.transform = 'translate3d(0, 0, 0)';
+
+          const isOpen = item.classList.contains('is-open');
+          if (dx <= -42) {
+            setOpen(item, true);
+          } else if (dx >= 36 && isOpen) {
+            setOpen(item, false);
+          } else if (!moved) {
+            setOpen(item, !isOpen);
+          }
+        }
+
+        surface.addEventListener('pointerup', finishDrag);
+        surface.addEventListener('pointercancel', finishDrag);
+
+        surface.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setOpen(item, !item.classList.contains('is-open'));
+          }
+        });
+      });
+    })();
+
+    /* ===== 4. COMO FUNCIONA — PASSO 1 VISÍVEL, 2 E 3 NO SCROLL (SESSÃO 6 — BLINDADO) ===== */
+    (function () {
+      const scrolly = document.getElementById('stepsScrolly');
+      const cards = Array.from(document.querySelectorAll('#stepsGrid .step-card'));
+      const fill = document.getElementById('stepsProgressFill');
+      const label = document.getElementById('stepsProgressLabel');
+      const topbar = document.getElementById('topbar');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!scrolly || cards.length < 3) return;
+
+      function applyCount(visibleCount) {
+        cards.forEach((card, idx) => {
+          card.classList.toggle('is-shown', idx < visibleCount);
+        });
+        const pct = Math.round((visibleCount / cards.length) * 100);
+        if (fill) fill.style.width = pct + '%';
+        if (label) label.textContent = 'Etapa ' + visibleCount + ' de ' + cards.length;
+      }
+
+      function updateStepsOnScroll() {
+        if (prefersReduced) {
+          applyCount(3);
+          return;
+        }
+
+        const isDesktop = window.innerWidth >= 860;
+        let visibleCount = 1;
+
+        if (isDesktop) {
+          const rect = scrolly.getBoundingClientRect();
+          const headerH = topbar ? topbar.offsetHeight : 72;
+          const scrollable = scrolly.offsetHeight - (window.innerHeight - headerH);
+          const progress = scrollable > 0 ? Math.max(0, Math.min(1, (headerH - rect.top) / scrollable)) : 1;
+
+          if (progress >= 0.62) visibleCount = 3;
+          else if (progress >= 0.25) visibleCount = 2;
+          else visibleCount = 1;
+        } else {
+          const triggerY = window.innerHeight * 0.78;
+          if (cards[2].getBoundingClientRect().top <= triggerY) visibleCount = 3;
+          else if (cards[1].getBoundingClientRect().top <= triggerY) visibleCount = 2;
+          else visibleCount = 1;
+        }
+
+        applyCount(visibleCount);
+      }
+
+      window.addEventListener('scroll', updateStepsOnScroll, { passive: true });
+      window.addEventListener('resize', updateStepsOnScroll, { passive: true });
+      updateStepsOnScroll();
+    })();
+
+    /* ===== 5. CADERNO REALISTA COM DOBRA DIAGONAL DE PAPEL (SESSÃO 7) ===== */
+    (function () {
+      const book = document.getElementById('nbBook');
+      const canvas = document.getElementById('nbCanvas');
+      if (!book || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      const imgs = Array.from(book.querySelectorAll('.nb-src-img'));
+      const statusEl = document.getElementById('nbStatus');
+      const prevBtn = document.getElementById('nbPrev');
+      const nextBtn = document.getElementById('nbNext');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const total = imgs.length;
+      let current = 0;
+      let W = 320;
+      let H = 445;
+      let inView = true;
+
+      // Estado da dobra: 'idle' | 'drag-next' | 'drag-prev' | 'anim'
+      let state = 'idle';
+      let hoverCorner = false;
+      let tip = { x: 260, y: 385 };
+      let targetTip = { x: 260, y: 385 };
+
+      // Animação interpolada
+      let anim = null;
+
+      function updateStatus() {
+        if (statusEl) statusEl.textContent = 'Página ' + (current + 1) + ' / ' + total;
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = rect.width;
+        H = rect.height;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (state === 'idle') {
+          const rest = restCornerSize(0);
+          tip.x = W - rest;
+          tip.y = H - rest;
+        }
+        drawFrame(performance.now());
+      }
+
+      function restCornerSize(now) {
+        if (prefersReduced) return 60;
+        const pulse = 0.5 + 0.5 * Math.sin(now * 0.003);
+        const base = hoverCorner ? 70 : 54;
+        return base + pulse * 11;
+      }
+
+      // Garante que a ponta dobrada respeite os limites físicos da lombada esquerda
+      function constrainTip(px, py) {
+        let x = px;
+        let y = py;
+
+        // Limite 1: raio W a partir da base da lombada (0, H)
+        const dxB = x;
+        const dyB = y - H;
+        const distB = Math.hypot(dxB, dyB);
+        if (distB > W && distB > 0.001) {
+          x = (dxB / distB) * W;
+          y = H + (dyB / distB) * W;
+        }
+
+        // Limite 2: diagonal D a partir do topo da lombada (0, 0)
+        const diag = Math.hypot(W, H);
+        const distT = Math.hypot(x, y);
+        if (distT > diag && distT > 0.001) {
+          x = (x / distT) * diag;
+          y = (y / distT) * diag;
+        }
+
+        // Mantém inclinação diagonal suave e orgânica
+        if (y > H - 2) y = H - 2;
+        if (x > W - 2) x = W - 2;
+        return { x, y };
+      }
+
+      // Recorte exato de polígono por semi-plano (Sutherland-Hodgman)
+      function clipHalfPlane(poly, mx, my, nx, ny, keepPositive) {
+        const out = [];
+        const len = poly.length;
+        if (len === 0) return out;
+
+        const sign = keepPositive ? 1 : -1;
+        for (let i = 0; i < len; i++) {
+          const A = poly[i];
+          const B = poly[(i + 1) % len];
+          const dA = ((A.x - mx) * nx + (A.y - my) * ny) * sign;
+          const dB = ((B.x - mx) * nx + (B.y - my) * ny) * sign;
+          const inA = dA >= -1e-6;
+          const inB = dB >= -1e-6;
+
+          if (inA && inB) {
+            out.push(B);
+          } else if (inA && !inB) {
+            const t = dA / (dA - dB);
+            out.push({ x: A.x + t * (B.x - A.x), y: A.y + t * (B.y - A.y) });
+          } else if (!inA && inB) {
+            const t = dA / (dA - dB);
+            out.push({ x: A.x + t * (B.x - A.x), y: A.y + t * (B.y - A.y) });
+            out.push(B);
+          }
+        }
+        return out;
+      }
+
+      function tracePoly(poly) {
+        ctx.beginPath();
+        for (let i = 0; i < poly.length; i++) {
+          if (i === 0) ctx.moveTo(poly[i].x, poly[i].y);
+          else ctx.lineTo(poly[i].x, poly[i].y);
+        }
+        ctx.closePath();
+      }
+
+      function drawCover(img) {
+        if (!img || !img.complete || img.naturalWidth === 0) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, W, H);
+          return;
+        }
+        const ir = img.naturalWidth / img.naturalHeight;
+        const cr = W / H;
+        let sw = img.naturalWidth;
+        let sh = img.naturalHeight;
+        let sx = 0;
+        let sy = 0;
+        if (ir > cr) {
+          sw = sh * cr;
+          sx = (img.naturalWidth - sw) * 0.5;
+        } else {
+          sh = sw / cr;
+          sy = (img.naturalHeight - sh) * 0.5;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+      }
+
+      function drawSpineShadow() {
+        const sg = ctx.createLinearGradient(0, 0, 26, 0);
+        sg.addColorStop(0, 'rgba(38, 18, 66, 0.16)');
+        sg.addColorStop(0.55, 'rgba(38, 18, 66, 0.04)');
+        sg.addColorStop(1, 'rgba(38, 18, 66, 0)');
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, 26, H);
+      }
+
+      function renderCurl(frontImg, nextImg, p, showLabel) {
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. Próxima página (por baixo)
+        drawCover(nextImg);
+        drawSpineShadow();
+
+        const vx = W - p.x;
+        const vy = H - p.y;
+        const dist = Math.hypot(vx, vy);
+        if (dist < 2) {
+          drawCover(frontImg);
+          drawSpineShadow();
+          return;
+        }
+
+        const nx = vx / dist;
+        const ny = vy / dist;
+        const mx = (W + p.x) * 0.5;
+        const my = (H + p.y) * 0.5;
+
+        const rectPoly = [
+          { x: 0, y: 0 },
+          { x: W, y: 0 },
+          { x: W, y: H },
+          { x: 0, y: H }
+        ];
+
+        const keepPoly = clipHalfPlane(rectPoly, mx, my, nx, ny, false);
+        const peeledPoly = clipHalfPlane(rectPoly, mx, my, nx, ny, true);
+
+        // 2. Sombra projetada da folha erguida sobre a próxima página
+        if (peeledPoly.length >= 3) {
+          ctx.save();
+          tracePoly(peeledPoly);
+          ctx.clip();
+
+          const shadowW = Math.min(72, Math.max(22, dist * 0.24));
+          const shGrad = ctx.createLinearGradient(
+            mx, my,
+            mx + nx * shadowW, my + ny * shadowW
+          );
+          shGrad.addColorStop(0, 'rgba(38, 18, 66, 0.30)');
+          shGrad.addColorStop(0.32, 'rgba(38, 18, 66, 0.11)');
+          shGrad.addColorStop(1, 'rgba(38, 18, 66, 0)');
+          ctx.fillStyle = shGrad;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+        }
+
+        // 3. Página atual (lado ainda apoiado à esquerda da dobra)
+        if (keepPoly.length >= 3) {
+          ctx.save();
+          tracePoly(keepPoly);
+          ctx.clip();
+          drawCover(frontImg);
+          drawSpineShadow();
+          ctx.restore();
+        }
+
+        // 4. Verso dobrado da folha (reflexo exato da área puxada)
+        if (peeledPoly.length >= 3) {
+          const backPoly = peeledPoly.map((pt) => {
+            const s = (pt.x - mx) * nx + (pt.y - my) * ny;
+            return {
+              x: pt.x - 2 * s * nx,
+              y: pt.y - 2 * s * ny
+            };
+          });
+
+          // Sombra suave da aba virada sobre a página da frente
+          ctx.save();
+          ctx.shadowColor = 'rgba(38, 18, 66, 0.22)';
+          ctx.shadowBlur = Math.min(26, Math.max(10, dist * 0.12));
+          ctx.shadowOffsetX = -nx * 4;
+          ctx.shadowOffsetY = -ny * 3;
+          tracePoly(backPoly);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.restore();
+
+          // Recorte do verso da folha
+          ctx.save();
+          tracePoly(backPoly);
+          ctx.clip();
+
+          // Papel branco quente
+          ctx.fillStyle = '#FCFBFD';
+          ctx.fillRect(0, 0, W, H);
+
+          // Transparência suave espelhada do conteúdo da frente (como papel real)
+          ctx.save();
+          const k = 2 * (mx * nx + my * ny);
+          ctx.transform(
+            1 - 2 * nx * nx,
+            -2 * nx * ny,
+            -2 * nx * ny,
+            1 - 2 * ny * ny,
+            k * nx,
+            k * ny
+          );
+          ctx.globalAlpha = 0.085;
+          drawCover(frontImg);
+          ctx.restore();
+
+          // Extensão da aba para sombreamento cilíndrico realista
+          let maxBack = 0;
+          for (let i = 0; i < backPoly.length; i++) {
+            const d = -((backPoly[i].x - mx) * nx + (backPoly[i].y - my) * ny);
+            if (d > maxBack) maxBack = d;
+          }
+          const span = Math.max(24, maxBack);
+
+          // Sombreamento cilíndrico (vinco -> brilho do papel -> borda suave)
+          const cyl = ctx.createLinearGradient(
+            mx, my,
+            mx - nx * span, my - ny * span
+          );
+          cyl.addColorStop(0.00, 'rgba(38, 18, 66, 0.20)');
+          cyl.addColorStop(0.07, 'rgba(38, 18, 66, 0.05)');
+          cyl.addColorStop(0.24, 'rgba(255, 255, 255, 0.88)');
+          cyl.addColorStop(0.62, 'rgba(244, 240, 249, 0.14)');
+          cyl.addColorStop(0.92, 'rgba(38, 18, 66, 0.08)');
+          cyl.addColorStop(1.00, 'rgba(38, 18, 66, 0.16)');
+          ctx.fillStyle = cyl;
+          ctx.fillRect(0, 0, W, H);
+
+          // Etiqueta "puxe" acompanhando a ponta dobrada (some suavemente ao puxar)
+          const labelAlpha = showLabel
+            ? Math.max(0, Math.min(1, 1 - (dist - 108) / 48))
+            : 0;
+          if (labelAlpha > 0.02) {
+            const cx = mx - nx * Math.min(span * 0.36, 26);
+            const cy = my - ny * Math.min(span * 0.36, 26);
+            const angle = Math.atan2(-nx, ny);
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(angle);
+            ctx.globalAlpha = labelAlpha;
+            ctx.font = '700 11px "Quicksand", "Plus Jakarta Sans", sans-serif';
+            ctx.fillStyle = '#3E206D';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('puxe', 0, 0);
+            ctx.restore();
+          }
+
+          ctx.restore();
+
+          // Contorno delicado para definir o papel branco sobre páginas claras
+          ctx.save();
+          tracePoly(backPoly);
+          ctx.strokeStyle = 'rgba(62, 32, 109, 0.12)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function startTurnNext(fromPoint) {
+        if (prefersReduced) {
+          current = (current + 1) % total;
+          updateStatus();
+          drawFrame(performance.now());
+          return;
+        }
+        const rest = restCornerSize(performance.now());
+        const start = fromPoint ? { x: fromPoint.x, y: fromPoint.y } : { x: W - rest, y: H - rest };
+        state = 'anim';
+        anim = {
+          dir: 'next',
+          startTime: performance.now(),
+          duration: 540,
+          from: start,
+          to: { x: -W * 1.04, y: H - 4 },
+          arcLift: fromPoint ? H * 0.08 : H * 0.17,
+          ease: fromPoint ? easeOutCubic : easeInOutCubic,
+          onDone: () => {
+            current = (current + 1) % total;
+            updateStatus();
+            state = 'idle';
+            const r = restCornerSize(performance.now());
+            tip.x = W - r;
+            tip.y = H - r;
+          }
+        };
+      }
+
+      function startCancelNext(fromPoint) {
+        const rest = restCornerSize(performance.now());
+        state = 'anim';
+        anim = {
+          dir: 'next',
+          startTime: performance.now(),
+          duration: 340,
+          from: { x: fromPoint.x, y: fromPoint.y },
+          to: { x: W - rest, y: H - rest },
+          arcLift: 0,
+          ease: easeOutCubic,
+          onDone: () => {
+            state = 'idle';
+          }
+        };
+      }
+
+      function startTurnPrev(fromPoint) {
+        if (prefersReduced) {
+          current = (current - 1 + total) % total;
+          updateStatus();
+          drawFrame(performance.now());
+          return;
+        }
+        const start = fromPoint ? { x: fromPoint.x, y: fromPoint.y } : { x: -W * 1.02, y: H - 6 };
+        const rest = restCornerSize(performance.now());
+        state = 'anim';
+        anim = {
+          dir: 'prev',
+          startTime: performance.now(),
+          duration: 520,
+          from: start,
+          to: { x: W - rest, y: H - rest },
+          arcLift: fromPoint ? H * 0.06 : H * 0.15,
+          ease: fromPoint ? easeOutCubic : easeInOutCubic,
+          onDone: () => {
+            current = (current - 1 + total) % total;
+            updateStatus();
+            state = 'idle';
+          }
+        };
+      }
+
+      function startCancelPrev(fromPoint) {
+        state = 'anim';
+        anim = {
+          dir: 'prev',
+          startTime: performance.now(),
+          duration: 320,
+          from: { x: fromPoint.x, y: fromPoint.y },
+          to: { x: -W * 1.04, y: H - 4 },
+          arcLift: 0,
+          ease: easeOutCubic,
+          onDone: () => {
+            state = 'idle';
+          }
+        };
+      }
+
+      function drawFrame(now) {
+        const nextIdx = (current + 1) % total;
+        const prevIdx = (current - 1 + total) % total;
+
+        if (state === 'idle') {
+          const rest = restCornerSize(now);
+          tip.x += (W - rest - tip.x) * 0.18;
+          tip.y += (H - rest - tip.y) * 0.18;
+          renderCurl(imgs[current], imgs[nextIdx], constrainTip(tip.x, tip.y), true);
+        } else if (state === 'drag-next') {
+          tip.x += (targetTip.x - tip.x) * 0.35;
+          tip.y += (targetTip.y - tip.y) * 0.35;
+          renderCurl(imgs[current], imgs[nextIdx], constrainTip(tip.x, tip.y), true);
+        } else if (state === 'drag-prev') {
+          tip.x += (targetTip.x - tip.x) * 0.35;
+          tip.y += (targetTip.y - tip.y) * 0.35;
+          renderCurl(imgs[prevIdx], imgs[current], constrainTip(tip.x, tip.y), false);
+        } else if (state === 'anim' && anim) {
+          const rawT = Math.min(1, (now - anim.startTime) / anim.duration);
+          const u = anim.ease(rawT);
+          const px = anim.from.x + (anim.to.x - anim.from.x) * u;
+          const py = anim.from.y + (anim.to.y - anim.from.y) * u - Math.sin(u * Math.PI) * anim.arcLift;
+          tip.x = px;
+          tip.y = py;
+
+          if (anim.dir === 'next') {
+            renderCurl(imgs[current], imgs[nextIdx], constrainTip(px, py), false);
+          } else {
+            renderCurl(imgs[prevIdx], imgs[current], constrainTip(px, py), false);
+          }
+
+          if (rawT >= 1) {
+            const done = anim.onDone;
+            anim = null;
+            done();
+          }
+        }
+      }
+
+      // Loop otimizado (só anima enquanto o caderno estiver visível na tela)
+      let rafId = null;
+      function loop(now) {
+        if (!inView && state === 'idle') {
+          rafId = null;
+          return;
+        }
+        drawFrame(now);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function ensureLoop() {
+        if (!rafId) rafId = requestAnimationFrame(loop);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          inView = entries[0].isIntersecting;
+          if (inView) ensureLoop();
+        }, { threshold: 0.05 });
+        io.observe(book);
+      }
+
+      // Botões ‹ e ›
+      prevBtn.addEventListener('click', () => {
+        if (state === 'anim') return;
+        startTurnPrev(null);
+        ensureLoop();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (state === 'anim') return;
+        startTurnNext(null);
+        ensureLoop();
+      });
+
+      // Interação por toque e mouse
+      let pointerActive = false;
+      let pointerId = null;
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let lastTime = 0;
+      let velX = 0;
+      let dragLocked = false;
+      let startedInCorner = false;
+
+      function getLocalPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        const pos = getLocalPos(e);
+        if (!pointerActive) {
+          hoverCorner = pos.x > W * 0.62 && pos.y > H * 0.68;
+          return;
+        }
+
+        const dx = pos.x - startX;
+        const dy = pos.y - startY;
+
+        // No celular, se o usuário estiver rolando verticalmente fora da dobra, não trava o scroll
+        if (!dragLocked) {
+          if (Math.hypot(dx, dy) < 6) return;
+          if (!startedInCorner && Math.abs(dy) > Math.abs(dx) * 1.35) {
+            pointerActive = false;
+            return;
+          }
+          dragLocked = true;
+          try { canvas.setPointerCapture(pointerId); } catch (err) {}
+
+          if (startX < W * 0.28 && dx > 0) {
+            state = 'drag-prev';
+            tip.x = -W * 0.85;
+            tip.y = H - 24;
+          } else {
+            state = 'drag-next';
+          }
+        }
+
+        const now = performance.now();
+        const dt = Math.max(8, now - lastTime);
+        velX = (pos.x - lastX) / dt;
+        lastX = pos.x;
+        lastTime = now;
+
+        // Mapeamento natural: puxar até a borda esquerda completa a dobra até a lombada
+        const mappedX = state === 'drag-next'
+          ? (pos.x - W * 0.12) * 1.25 - W * 0.12
+          : (pos.x - W * 0.25) * 1.35;
+
+        // Leve elevação orgânica no meio do trajeto (igual papel real)
+        const progress = Math.max(0, Math.min(1, (W - mappedX) / (W * 1.8)));
+        const naturalY = Math.min(pos.y, H - Math.sin(progress * Math.PI) * H * 0.10 - 8);
+
+        targetTip.x = mappedX;
+        targetTip.y = Math.max(H * 0.22, naturalY);
+        ensureLoop();
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state === 'anim') return;
+        const pos = getLocalPos(e);
+        pointerActive = true;
+        pointerId = e.pointerId;
+        startX = pos.x;
+        startY = pos.y;
+        lastX = pos.x;
+        lastTime = performance.now();
+        velX = 0;
+        dragLocked = false;
+        startedInCorner = pos.x > W * 0.60 && pos.y > H * 0.65;
+        ensureLoop();
+      });
+
+      function finishPointer(e) {
+        if (!pointerActive) return;
+        pointerActive = false;
+        const pos = getLocalPos(e);
+
+        if (!dragLocked) {
+          // Clique simples: lado esquerdo volta, canto "puxe" ou resto avança
+          if (pos.x < W * 0.26) startTurnPrev(null);
+          else startTurnNext(null);
+          ensureLoop();
+          return;
+        }
+
+        if (state === 'drag-next') {
+          if (tip.x < W * 0.32 || velX < -0.35) {
+            startTurnNext(tip);
+          } else {
+            startCancelNext(tip);
+          }
+        } else if (state === 'drag-prev') {
+          if (tip.x > W * 0.05 || velX > 0.35) {
+            startTurnPrev(tip);
+          } else {
+            startCancelPrev(tip);
+          }
+        }
+        ensureLoop();
+      }
+
+      canvas.addEventListener('pointerup', finishPointer);
+      canvas.addEventListener('pointercancel', () => {
+        if (!pointerActive) return;
+        pointerActive = false;
+        if (state === 'drag-next') startCancelNext(tip);
+        else if (state === 'drag-prev') startCancelPrev(tip);
+        else state = 'idle';
+      });
+      canvas.addEventListener('pointerleave', () => {
+        hoverCorner = false;
+      });
+
+      // Redesenha assim que cada imagem da apostila terminar de carregar
+      imgs.forEach((img) => {
+        img.addEventListener('load', () => {
+          drawFrame(performance.now());
+        });
+      });
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      updateStatus();
+      resizeCanvas();
+      ensureLoop();
+    })();
+  </script>
+</body>
+</html>
