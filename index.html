@@ -389,9 +389,8 @@
     /* CELULAR: enquadramento mais próximo, sem card no olhar lateral e sem vai-e-vem */
     @media (max-width: 859px) {
       .hero-video {
-        object-position: 48% 12%;
-        transform: scale(1.06) translateZ(0);
-        transform-origin: 42% 24%;
+        object-position: 50% 30%;
+        transform: translateZ(0);
       }
 
       .hero-stage {
@@ -1785,6 +1784,7 @@
           preload="auto"
           poster="assets/hero-poster.jpeg"
           aria-hidden="true">
+          <source src="assets/hero-valeria-mobile.mp4" type="video/mp4" media="(max-width: 859px)" />
           <source src="assets/hero-valeria.mp4" type="video/mp4" />
         </video>
 
